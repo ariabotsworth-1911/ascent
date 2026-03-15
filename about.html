@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About — Ascent Customer Data Platform</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        :root{--base-bg:#0A0D14;--accent-primary:#4F7CFF;--accent-secondary:#00E5A0;--text-primary:#F0F2F8;--text-muted:#6B7280;--border:rgba(255,255,255,0.08);--card-bg:rgba(255,255,255,0.02);--radius-lg:16px;--radius-sm:8px;--transition:all 0.3s cubic-bezier(0.4,0,0.2,1);}
+        *{margin:0;padding:0;box-sizing:border-box;}
+        html{scroll-behavior:smooth;}
+        body{background:var(--base-bg);color:var(--text-primary);font-family:'Inter',system-ui,sans-serif;line-height:1.6;}
+        nav{position:fixed;top:0;left:0;right:0;z-index:1000;padding:16px 40px;background:rgba(10,13,20,0.85);backdrop-filter:blur(12px);border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;}
+        .logo{font-size:24px;font-weight:700;background:linear-gradient(135deg,var(--accent-primary) 0%,var(--accent-secondary) 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;font-family:'Playfair Display',serif;text-decoration:none;}
+        .nav-links{display:flex;gap:36px;list-style:none;}
+        .nav-links a{color:var(--text-muted);text-decoration:none;font-size:14px;font-weight:500;transition:var(--transition);}
+        .nav-links a:hover,.nav-links a.active{color:var(--accent-primary);}
+        .nav-cta{display:flex;gap:12px;}
+        .nav-btn{padding:8px 20px;border-radius:var(--radius-sm);border:1px solid var(--border);background:transparent;color:var(--text-primary);font-size:14px;font-weight:600;cursor:pointer;transition:var(--transition);text-decoration:none;display:inline-flex;align-items:center;}
+        .nav-btn:hover{border-color:var(--accent-primary);color:var(--accent-primary);}
+        .nav-btn.primary{background:var(--accent-primary);border-color:var(--accent-primary);color:white;}
+        .nav-btn.primary:hover{background:transparent;color:var(--accent-primary);}
+        .btn{padding:14px 32px;border-radius:var(--radius-sm);border:1px solid var(--border);font-size:15px;font-weight:600;cursor:pointer;transition:var(--transition);font-family:'Inter',sans-serif;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:8px;}
+        .btn-primary{background:var(--accent-primary);border-color:var(--accent-primary);color:white;}
+        .btn-primary:hover{transform:translateY(-2px);box-shadow:0 12px 32px rgba(79,124,255,0.35);}
+        .btn-secondary{background:transparent;border-color:var(--border);color:var(--text-primary);}
+        .btn-secondary:hover{border-color:var(--accent-primary);color:var(--accent-primary);}
+        .section-label{font-size:13px;font-weight:600;text-transform:uppercase;letter-spacing:2px;color:var(--accent-primary);margin-bottom:16px;}
+        .section-title{font-family:'Playfair Display',serif;font-size:48px;margin-bottom:20px;color:var(--text-primary);}
+
+        .page-hero{padding:160px 40px 100px;max-width:900px;margin:0 auto;text-align:center;}
+        .page-hero h1{font-family:'Playfair Display',serif;font-size:64px;line-height:1.1;margin-bottom:24px;}
+        .page-hero h1 span{background:linear-gradient(135deg,var(--accent-primary),var(--accent-secondary));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+        .page-hero p{font-size:18px;color:var(--text-muted);line-height:1.8;}
+
+        /* STORY */
+        .story{padding:100px 40px;max-width:1400px;margin:0 auto;}
+        .story-grid{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center;}
+        .story-content h2{font-family:'Playfair Display',serif;font-size:44px;margin-bottom:28px;color:var(--text-primary);}
+        .story-content p{font-size:16px;color:var(--text-muted);line-height:1.9;margin-bottom:20px;}
+        .story-visual{display:flex;flex-direction:column;gap:20px;}
+        .story-stat{background:var(--card-bg);border:1px solid var(--border);border-radius:var(--radius-lg);padding:32px;display:flex;align-items:center;gap:24px;}
+        .story-stat-val{font-size:48px;font-weight:700;background:linear-gradient(135deg,var(--accent-primary),var(--accent-secondary));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;white-space:nowrap;}
+        .story-stat-label{font-size:15px;color:var(--text-muted);line-height:1.5;}
+
+        /* VALUES */
+        .values{padding:100px 40px;background:rgba(79,124,255,0.02);border-top:1px solid var(--border);border-bottom:1px solid var(--border);}
+        .values-inner{max-width:1400px;margin:0 auto;text-align:center;}
+        .values-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:64px;text-align:left;}
+        .value-card{background:var(--card-bg);border:1px solid var(--border);border-radius:var(--radius-lg);padding:36px;transition:var(--transition);}
+        .value-card:hover{border-color:rgba(79,124,255,0.4);transform:translateY(-4px);}
+        .value-icon{font-size:32px;margin-bottom:16px;}
+        .value-card h4{font-size:20px;font-weight:600;color:var(--text-primary);margin-bottom:12px;font-family:'Playfair Display',serif;}
+        .value-card p{font-size:14px;color:var(--text-muted);line-height:1.8;}
+
+        /* TEAM */
+        .team{padding:100px 40px;max-width:1400px;margin:0 auto;}
+        .team-header{text-align:center;margin-bottom:64px;}
+        .team-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:28px;}
+        .team-card{background:var(--card-bg);border:1px solid var(--border);border-radius:var(--radius-lg);padding:28px;text-align:center;transition:var(--transition);}
+        .team-card:hover{border-color:rgba(79,124,255,0.4);transform:translateY(-4px);}
+        .team-avatar{width:72px;height:72px;border-radius:50%;margin:0 auto 16px;display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:700;color:white;}
+        .team-name{font-size:17px;font-weight:600;color:var(--text-primary);margin-bottom:4px;}
+        .team-role{font-size:13px;color:var(--accent-primary);font-weight:500;margin-bottom:12px;}
+        .team-bio{font-size:13px;color:var(--text-muted);line-height:1.7;}
+
+        /* INVESTORS */
+        .investors{padding:100px 40px;background:rgba(79,124,255,0.02);border-top:1px solid var(--border);border-bottom:1px solid var(--border);}
+        .investors-inner{max-width:1200px;margin:0 auto;text-align:center;}
+        .investor-logos{display:flex;justify-content:center;align-items:center;gap:60px;flex-wrap:wrap;margin-top:48px;}
+        .investor-name{font-size:18px;font-weight:700;color:rgba(255,255,255,0.25);letter-spacing:1px;}
+
+        /* TIMELINE */
+        .timeline{padding:100px 40px;max-width:900px;margin:0 auto;}
+        .timeline-header{text-align:center;margin-bottom:64px;}
+        .timeline-item{display:grid;grid-template-columns:120px 1fr;gap:40px;margin-bottom:40px;padding-bottom:40px;border-bottom:1px solid var(--border);}
+        .timeline-year{font-size:32px;font-weight:700;background:linear-gradient(135deg,var(--accent-primary),var(--accent-secondary));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;font-family:'Playfair Display',serif;}
+        .timeline-content h4{font-size:18px;font-weight:600;color:var(--text-primary);margin-bottom:8px;}
+        .timeline-content p{font-size:15px;color:var(--text-muted);line-height:1.7;}
+
+        /* CAREERS */
+        .careers{padding:100px 40px;max-width:1400px;margin:0 auto;}
+        .careers-header{text-align:center;margin-bottom:64px;}
+        .jobs-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;}
+        .job-card{background:var(--card-bg);border:1px solid var(--border);border-radius:var(--radius-lg);padding:28px;display:flex;justify-content:space-between;align-items:center;transition:var(--transition);}
+        .job-card:hover{border-color:rgba(79,124,255,0.4);transform:translateX(4px);}
+        .job-info h4{font-size:17px;font-weight:600;color:var(--text-primary);margin-bottom:6px;}
+        .job-meta{display:flex;gap:12px;}
+        .job-tag{padding:3px 10px;background:rgba(79,124,255,0.1);border:1px solid rgba(79,124,255,0.2);border-radius:20px;font-size:12px;color:var(--accent-primary);}
+        .job-arrow{font-size:20px;color:var(--text-muted);}
+
+        /* CTA */
+        .cta-section{padding:80px 40px 120px;}
+        .cta-box{max-width:800px;margin:0 auto;background:linear-gradient(135deg,rgba(79,124,255,0.12) 0%,rgba(0,229,160,0.06) 100%);border:1px solid rgba(79,124,255,0.3);border-radius:var(--radius-lg);padding:80px 60px;text-align:center;}
+        .cta-box h2{font-family:'Playfair Display',serif;font-size:44px;margin-bottom:16px;color:var(--text-primary);}
+        .cta-box p{font-size:18px;color:var(--text-muted);margin-bottom:40px;}
+
+        footer{padding:80px 40px 40px;border-top:1px solid var(--border);background:rgba(0,0,0,0.3);}
+        .footer-inner{max-width:1400px;margin:0 auto;}
+        .footer-top{display:grid;grid-template-columns:2fr 1fr 1fr 1fr 1fr;gap:60px;margin-bottom:60px;}
+        .footer-brand p{font-size:14px;color:var(--text-muted);margin-top:16px;line-height:1.7;max-width:260px;}
+        .footer-col h4{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:2px;color:var(--text-primary);margin-bottom:20px;}
+        .footer-col ul{list-style:none;}
+        .footer-col ul li{margin-bottom:12px;}
+        .footer-col ul li a{color:var(--text-muted);text-decoration:none;font-size:14px;transition:var(--transition);}
+        .footer-col ul li a:hover{color:var(--accent-primary);}
+        .footer-bottom{display:flex;justify-content:space-between;align-items:center;padding-top:40px;border-top:1px solid var(--border);}
+        .footer-copyright{color:var(--text-muted);font-size:13px;}
+        .footer-socials{display:flex;gap:10px;}
+        .social-link{width:38px;height:38px;background:rgba(255,255,255,0.04);border:1px solid var(--border);border-radius:var(--radius-sm);display:flex;align-items:center;justify-content:center;color:var(--text-muted);text-decoration:none;font-size:13px;transition:var(--transition);}
+        .social-link:hover{background:var(--accent-primary);border-color:var(--accent-primary);color:white;}
+        @media(max-width:768px){
+            nav{padding:16px 20px;}.nav-links{display:none;}
+            .page-hero{padding:120px 20px 60px;}.page-hero h1{font-size:40px;}
+            .story-grid,.values-grid,.team-grid,.jobs-grid{grid-template-columns:1fr;}
+            .team-grid{grid-template-columns:1fr 1fr;}
+            .timeline-item{grid-template-columns:80px 1fr;gap:20px;}
+            .cta-box{padding:48px 24px;}
+            .footer-top{grid-template-columns:1fr 1fr;gap:40px;}
+        }
+    </style>
+</head>
+<body>
+
+<nav>
+    <a href="index.html" class="logo">Ascent</a>
+    <ul class="nav-links">
+        <li><a href="features.html">Features</a></li>
+        <li><a href="pricing.html">Pricing</a></li>
+        <li><a href="about.html" class="active">About</a></li>
+        <li><a href="blog.html">Blog</a></li>
+        <li><a href="contact.html">Contact</a></li>
+    </ul>
+    <div class="nav-cta">
+        <a href="#" class="nav-btn">Log In</a>
+        <a href="contact.html" class="nav-btn primary">Start Free Trial</a>
+    </div>
+</nav>
+
+<section class="page-hero">
+    <div class="section-label">Our Story</div>
+    <h1>Built by data engineers<br>who got <span>tired of duct tape</span></h1>
+    <p>Ascent started with a simple question: why does knowing your customers require six different tools, three engineers, and six months of implementation? We thought it shouldn't. So we built something better.</p>
+</section>
+
+<!-- STORY -->
+<section class="story">
+    <div class="story-grid">
+        <div class="story-content">
+            <h2>The problem we set out to solve</h2>
+            <p>In 2021, our founders were running data infrastructure at a Series B SaaS company. They had Salesforce, HubSpot, Intercom, Mixpanel, and Segment — and still couldn't answer the basic question: "Who is this customer and what do they need right now?"</p>
+            <p>The data existed. It was just scattered across six systems, deduplicated badly, and updated on nightly batch jobs. By the time a sales rep had good data, the customer moment had passed.</p>
+            <p>They left to build the tool they'd always wanted: a customer data platform that prioritized speed, accuracy, and usability over enterprise complexity — and was priced for companies that were growing, not already scaled.</p>
+            <p>Today, Ascent serves 1,200+ growth teams across 40 countries, processing 18 billion customer events every month.</p>
+        </div>
+        <div class="story-visual">
+            <div class="story-stat">
+                <div class="story-stat-val">2021</div>
+                <div class="story-stat-label">Founded in San Francisco by a team of former data engineers and growth marketers</div>
+            </div>
+            <div class="story-stat">
+                <div class="story-stat-val">$24M</div>
+                <div class="story-stat-label">Raised in Series A funding from Benchmark Capital and Gradient Ventures</div>
+            </div>
+            <div class="story-stat">
+                <div class="story-stat-val">1,200+</div>
+                <div class="story-stat-label">Companies using Ascent to unify and activate their customer data daily</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- VALUES -->
+<section class="values">
+    <div class="values-inner">
+        <div class="section-label">How We Work</div>
+        <h2 class="section-title">Our principles</h2>
+        <p style="font-size:18px;color:var(--text-muted);max-width:600px;margin:0 auto;">These aren't posters on a wall. They're the actual operating principles we use to make decisions — in product, hiring, and with customers.</p>
+        <div class="values-grid">
+            <div class="value-card">
+                <div class="value-icon">⚡</div>
+                <h4>Speed is a feature</h4>
+                <p>Batch jobs are the enemy of relevant customer interactions. We build everything real-time first — because data that's six hours old isn't data, it's history.</p>
+            </div>
+            <div class="value-card">
+                <div class="value-icon">🎯</div>
+                <h4>Simplicity over completeness</h4>
+                <p>We'd rather do 20 things exceptionally well than 100 things adequately. Every feature we ship solves a real problem that our customers have complained about personally.</p>
+            </div>
+            <div class="value-card">
+                <div class="value-icon">🔒</div>
+                <h4>Privacy by design</h4>
+                <p>Customer trust is foundational. We build privacy controls into every layer of the platform — not as a compliance checkbox, but because we believe data should only be used to serve the customer it came from.</p>
+            </div>
+            <div class="value-card">
+                <div class="value-icon">🤝</div>
+                <h4>Transparency in everything</h4>
+                <p>Transparent pricing. Transparent data handling. Transparent roadmaps. If we can't explain what we're doing with your data in plain English, we shouldn't be doing it.</p>
+            </div>
+            <div class="value-card">
+                <div class="value-icon">📈</div>
+                <h4>Customer success is our success</h4>
+                <p>We win when you win. Our revenue model is built entirely on expansion — which means we're only incentivized to help you get more value, not lock you in with contracts.</p>
+            </div>
+            <div class="value-card">
+                <div class="value-icon">🔬</div>
+                <h4>Data-driven internally too</h4>
+                <p>We use Ascent to run Ascent. Every product decision, support quality benchmark, and feature prioritization is driven by customer data — the same way we help you do it.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- TEAM -->
+<section class="team">
+    <div class="team-header">
+        <div class="section-label">The Team</div>
+        <h2 class="section-title">Built by people who've been there</h2>
+        <p style="font-size:18px;color:var(--text-muted);max-width:600px;margin:0 auto;">Our leadership team has run data infrastructure and growth at companies like Stripe, Twilio, HubSpot, and Lyft. We know the problem from the inside.</p>
+    </div>
+    <div class="team-grid">
+        <div class="team-card">
+            <div class="team-avatar" style="background:linear-gradient(135deg,#4F7CFF,#2B4FC7);">MR</div>
+            <div class="team-name">Marcus Reid</div>
+            <div class="team-role">CEO & Co-Founder</div>
+            <div class="team-bio">Former Head of Data Engineering at Stripe. 12 years building data infrastructure for high-growth companies. Stanford CS, MIT Media Lab.</div>
+        </div>
+        <div class="team-card">
+            <div class="team-avatar" style="background:linear-gradient(135deg,#00E5A0,#00A36C);">JC</div>
+            <div class="team-name">Jana Chen</div>
+            <div class="team-role">CTO & Co-Founder</div>
+            <div class="team-bio">Previously built real-time identity systems at Twilio. Led the ML platform team at Lyft. PhD in Computer Science, Carnegie Mellon.</div>
+        </div>
+        <div class="team-card">
+            <div class="team-avatar" style="background:linear-gradient(135deg,#FF6B6B,#C43A3A);">AL</div>
+            <div class="team-name">Aiden Lee</div>
+            <div class="team-role">VP of Product</div>
+            <div class="team-bio">Built the segmentation product at HubSpot. Grew it from 0 to $80M ARR. Obsessive about product simplicity and customer onboarding.</div>
+        </div>
+        <div class="team-card">
+            <div class="team-avatar" style="background:linear-gradient(135deg,#9B59B6,#6C3483);">SP</div>
+            <div class="team-name">Sofia Park</div>
+            <div class="team-role">VP of Sales</div>
+            <div class="team-bio">Former enterprise sales lead at Segment and mParticle. Closed the first $10M ARR at two different CDP startups. Wharton MBA.</div>
+        </div>
+        <div class="team-card">
+            <div class="team-avatar" style="background:linear-gradient(135deg,#F39C12,#D68910);">TM</div>
+            <div class="team-name">Tyler Morrison</div>
+            <div class="team-role">VP of Engineering</div>
+            <div class="team-bio">Architect of the real-time event pipeline at Amplitude. Scaled systems to 50B events/day. Loves distributed systems and coffee.</div>
+        </div>
+        <div class="team-card">
+            <div class="team-avatar" style="background:linear-gradient(135deg,#1ABC9C,#0E6655);">NK</div>
+            <div class="team-name">Nia Khoury</div>
+            <div class="team-role">Head of Customer Success</div>
+            <div class="team-bio">10 years in customer success and data consulting. Previously led the enterprise CS team at Looker (pre-Google acquisition). Runs a 4:02 mile.</div>
+        </div>
+        <div class="team-card">
+            <div class="team-avatar" style="background:linear-gradient(135deg,#E74C3C,#922B21);">RV</div>
+            <div class="team-name">Raj Varma</div>
+            <div class="team-role">Head of Security</div>
+            <div class="team-bio">Former security architect at Goldman Sachs and Cloudflare. Designed the SOC 2 program from the ground up. CISSP, CISM certified.</div>
+        </div>
+        <div class="team-card">
+            <div class="team-avatar" style="background:linear-gradient(135deg,#3498DB,#1A6CA8);">LO</div>
+            <div class="team-name">Lauren O'Brien</div>
+            <div class="team-role">Head of Marketing</div>
+            <div class="team-bio">Built and scaled content and demand gen teams at Heap and FullStory. Known for making product marketing feel like storytelling, not sales.</div>
+        </div>
+    </div>
+</section>
+
+<!-- INVESTORS -->
+<section class="investors">
+    <div class="investors-inner">
+        <div class="section-label">Backed By</div>
+        <h2 class="section-title">Investors who get it</h2>
+        <p style="font-size:18px;color:var(--text-muted);max-width:600px;margin:0 auto;">We raised $24M from investors who have backed the defining data infrastructure companies of the last decade.</p>
+        <div class="investor-logos">
+            <span class="investor-name">BENCHMARK</span>
+            <span class="investor-name">GRADIENT VENTURES</span>
+            <span class="investor-name">FELICIS</span>
+            <span class="investor-name">FIRST ROUND</span>
+        </div>
+    </div>
+</section>
+
+<!-- TIMELINE -->
+<section class="timeline">
+    <div class="timeline-header">
+        <div class="section-label">Our Journey</div>
+        <h2 class="section-title">How we got here</h2>
+    </div>
+    <div class="timeline-item">
+        <div class="timeline-year">2021</div>
+        <div class="timeline-content">
+            <h4>Founded & First Customer</h4>
+            <p>Marcus and Jana quit their jobs, wrote the first version of the identity resolution engine, and signed their first paying customer — a 60-person SaaS company — in the same week.</p>
+        </div>
+    </div>
+    <div class="timeline-item">
+        <div class="timeline-year">2022</div>
+        <div class="timeline-content">
+            <h4>Seed Round & Team of 12</h4>
+            <p>Raised $4.2M seed round from First Round Capital. Hired the core engineering and product team. Launched real-time streaming and the first 40 native integrations.</p>
+        </div>
+    </div>
+    <div class="timeline-item">
+        <div class="timeline-year">2023</div>
+        <div class="timeline-content">
+            <h4>Series A & Predictive AI Launch</h4>
+            <p>Raised $19.8M Series A led by Benchmark and Gradient Ventures. Launched AI identity resolution and predictive scoring. Crossed 300 customers and $5M ARR.</p>
+        </div>
+    </div>
+    <div class="timeline-item">
+        <div class="timeline-year">2024</div>
+        <div class="timeline-content">
+            <h4>International Expansion</h4>
+            <p>Opened European data centers to serve GDPR-regulated customers. Launched in 40+ countries. Crossed 800 customers and became profitable on a unit-economics basis.</p>
+        </div>
+    </div>
+    <div class="timeline-item">
+        <div class="timeline-year">2025</div>
+        <div class="timeline-content">
+            <h4>1,000+ Customers & 18B Events/Month</h4>
+            <p>Crossed 1,000 customers, launched warehouse sync, and expanded to 150+ integrations. Processing 18 billion events per month across the platform.</p>
+        </div>
+    </div>
+</section>
+
+<!-- CAREERS -->
+<section class="careers" id="careers">
+    <div class="careers-header">
+        <div class="section-label">Careers</div>
+        <h2 class="section-title">Join the team</h2>
+        <p style="font-size:18px;color:var(--text-muted);max-width:600px;margin:0 auto;">We're a team of 68 people building infrastructure that powers the growth of over 1,200 companies. We move fast, care about craft, and actually use the product we build.</p>
+    </div>
+    <div class="jobs-grid">
+        <div class="job-card">
+            <div class="job-info">
+                <h4>Senior Software Engineer — Data Pipeline</h4>
+                <div class="job-meta"><span class="job-tag">Engineering</span><span class="job-tag">San Francisco / Remote</span></div>
+            </div>
+            <div class="job-arrow">→</div>
+        </div>
+        <div class="job-card">
+            <div class="job-info">
+                <h4>ML Engineer — Identity Resolution</h4>
+                <div class="job-meta"><span class="job-tag">Machine Learning</span><span class="job-tag">Remote</span></div>
+            </div>
+            <div class="job-arrow">→</div>
+        </div>
+        <div class="job-card">
+            <div class="job-info">
+                <h4>Product Manager — Integrations</h4>
+                <div class="job-meta"><span class="job-tag">Product</span><span class="job-tag">San Francisco</span></div>
+            </div>
+            <div class="job-arrow">→</div>
+        </div>
+        <div class="job-card">
+            <div class="job-info">
+                <h4>Enterprise Account Executive</h4>
+                <div class="job-meta"><span class="job-tag">Sales</span><span class="job-tag">New York / Remote</span></div>
+            </div>
+            <div class="job-arrow">→</div>
+        </div>
+        <div class="job-card">
+            <div class="job-info">
+                <h4>Customer Success Manager — Enterprise</h4>
+                <div class="job-meta"><span class="job-tag">Customer Success</span><span class="job-tag">Remote</span></div>
+            </div>
+            <div class="job-arrow">→</div>
+        </div>
+        <div class="job-card">
+            <div class="job-info">
+                <h4>Security Engineer</h4>
+                <div class="job-meta"><span class="job-tag">Engineering</span><span class="job-tag">San Francisco</span></div>
+            </div>
+            <div class="job-arrow">→</div>
+        </div>
+    </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section">
+    <div class="cta-box">
+        <h2>Come help us build it.</h2>
+        <p>Whether you want to use Ascent or join us in building it — we'd love to hear from you.</p>
+        <div style="display:flex;gap:16px;justify-content:center;flex-wrap:wrap;">
+            <a href="contact.html" class="btn btn-primary">Start Free Trial →</a>
+            <a href="contact.html" class="btn btn-secondary">View Open Roles</a>
+        </div>
+    </div>
+</section>
+
+<footer>
+    <div class="footer-inner">
+        <div class="footer-top">
+            <div class="footer-brand">
+                <a href="index.html" class="logo" style="font-size:20px;">Ascent</a>
+                <p>The customer data platform built for growth teams at mid-market companies.</p>
+            </div>
+            <div class="footer-col"><h4>Product</h4><ul><li><a href="features.html">Features</a></li><li><a href="pricing.html">Pricing</a></li><li><a href="features.html#integrations">Integrations</a></li><li><a href="features.html#security">Security</a></li></ul></div>
+            <div class="footer-col"><h4>Company</h4><ul><li><a href="about.html">About</a></li><li><a href="blog.html">Blog</a></li><li><a href="about.html#careers">Careers</a></li><li><a href="contact.html">Contact</a></li></ul></div>
+            <div class="footer-col"><h4>Resources</h4><ul><li><a href="#">Documentation</a></li><li><a href="#">API Reference</a></li><li><a href="#">Status Page</a></li><li><a href="#">Changelog</a></li></ul></div>
+            <div class="footer-col"><h4>Legal</h4><ul><li><a href="#">Privacy Policy</a></li><li><a href="#">Terms of Service</a></li><li><a href="#">DPA</a></li><li><a href="#">Security</a></li></ul></div>
+        </div>
+        <div class="footer-bottom">
+            <p class="footer-copyright">&copy; 2026 Ascent, Inc. All rights reserved.</p>
+            <div class="footer-socials">
+                <a href="#" class="social-link">𝕏</a>
+                <a href="#" class="social-link">in</a>
+                <a href="#" class="social-link">gh</a>
+            </div>
+        </div>
+    </div>
+</footer>
+</body>
+</html>

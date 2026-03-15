@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ascent — Customer Data Platform for Growth Teams</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --base-bg: #0A0D14;
+            --accent-primary: #4F7CFF;
+            --accent-secondary: #00E5A0;
+            --text-primary: #F0F2F8;
+            --text-muted: #6B7280;
+            --border: rgba(255, 255, 255, 0.08);
+            --card-bg: rgba(255, 255, 255, 0.02);
+            --radius-lg: 16px;
+            --radius-sm: 8px;
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body { background: var(--base-bg); color: var(--text-primary); font-family: 'Inter', system-ui, sans-serif; line-height: 1.6; }
+
+        /* NAV */
+        nav { position: fixed; top: 0; left: 0; right: 0; z-index: 1000; padding: 16px 40px; background: rgba(10,13,20,0.85); backdrop-filter: blur(12px); border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; }
+        .logo { font-size: 24px; font-weight: 700; background: linear-gradient(135deg, var(--accent-primary) 0%, var(--accent-secondary) 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; font-family: 'Playfair Display', serif; text-decoration: none; }
+        .nav-links { display: flex; gap: 36px; list-style: none; }
+        .nav-links a { color: var(--text-muted); text-decoration: none; font-size: 14px; font-weight: 500; transition: var(--transition); }
+        .nav-links a:hover, .nav-links a.active { color: var(--accent-primary); }
+        .nav-cta { display: flex; gap: 12px; }
+        .nav-btn { padding: 8px 20px; border-radius: var(--radius-sm); border: 1px solid var(--border); background: transparent; color: var(--text-primary); font-size: 14px; font-weight: 600; cursor: pointer; transition: var(--transition); text-decoration: none; display: inline-flex; align-items: center; }
+        .nav-btn:hover { border-color: var(--accent-primary); color: var(--accent-primary); }
+        .nav-btn.primary { background: var(--accent-primary); border-color: var(--accent-primary); color: white; }
+        .nav-btn.primary:hover { background: transparent; color: var(--accent-primary); }
+
+        /* BUTTONS */
+        .btn { padding: 14px 32px; border-radius: var(--radius-sm); border: 1px solid var(--border); font-size: 15px; font-weight: 600; cursor: pointer; transition: var(--transition); font-family: 'Inter', sans-serif; text-decoration: none; display: inline-flex; align-items: center; gap: 8px; }
+        .btn-primary { background: var(--accent-primary); border-color: var(--accent-primary); color: white; }
+        .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 12px 32px rgba(79,124,255,0.35); }
+        .btn-secondary { background: transparent; border-color: var(--border); color: var(--text-primary); }
+        .btn-secondary:hover { border-color: var(--accent-primary); color: var(--accent-primary); }
+        .btn-teal { background: var(--accent-secondary); border-color: var(--accent-secondary); color: #0A0D14; font-weight: 700; }
+        .btn-teal:hover { transform: translateY(-2px); box-shadow: 0 12px 32px rgba(0,229,160,0.3); }
+
+        /* HERO */
+        .hero { padding: 160px 40px 100px; max-width: 1400px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; }
+        .hero-badge { display: inline-flex; align-items: center; gap: 8px; padding: 6px 14px; background: rgba(79,124,255,0.12); border: 1px solid rgba(79,124,255,0.3); border-radius: 20px; font-size: 13px; color: var(--accent-primary); font-weight: 600; margin-bottom: 24px; }
+        .hero-badge-dot { width: 6px; height: 6px; background: var(--accent-secondary); border-radius: 50%; animation: pulse 2s infinite; }
+        @keyframes pulse { 0%,100%{opacity:1;transform:scale(1);} 50%{opacity:0.5;transform:scale(1.3);} }
+        .hero-content h1 { font-family: 'Playfair Display', serif; font-size: 60px; line-height: 1.1; margin-bottom: 24px; color: var(--text-primary); }
+        .hero-content h1 span { background: linear-gradient(135deg, var(--accent-primary) 0%, var(--accent-secondary) 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+        .hero-content p { font-size: 18px; color: var(--text-muted); margin-bottom: 40px; line-height: 1.8; max-width: 500px; }
+        .hero-cta { display: flex; gap: 16px; margin-bottom: 48px; flex-wrap: wrap; }
+        .hero-proof { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+        .proof-stat { display: flex; flex-direction: column; }
+        .proof-num { font-size: 22px; font-weight: 700; color: var(--text-primary); }
+        .proof-label { font-size: 12px; color: var(--text-muted); }
+        .proof-divider { width: 1px; height: 32px; background: var(--border); }
+
+        /* HERO VISUAL */
+        .hero-visual { position: relative; }
+        .dashboard-mock { background: rgba(255,255,255,0.03); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 24px; overflow: hidden; }
+        .dashboard-mock::before { content: ''; position: absolute; top: -100px; right: -100px; width: 300px; height: 300px; background: radial-gradient(circle, rgba(79,124,255,0.15) 0%, transparent 70%); pointer-events: none; }
+        .dash-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
+        .dash-title { font-size: 14px; font-weight: 600; color: var(--text-primary); }
+        .dash-badge { padding: 3px 10px; background: rgba(0,229,160,0.15); border: 1px solid rgba(0,229,160,0.3); border-radius: 20px; font-size: 11px; color: var(--accent-secondary); font-weight: 600; }
+        .metrics-row { display: grid; grid-template-columns: repeat(3,1fr); gap: 12px; margin-bottom: 20px; }
+        .metric-box { background: rgba(79,124,255,0.06); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 16px; text-align: center; }
+        .metric-box .val { font-size: 22px; font-weight: 700; color: var(--accent-primary); margin-bottom: 4px; }
+        .metric-box .lbl { font-size: 11px; color: var(--text-muted); }
+        .chart-area { background: rgba(255,255,255,0.02); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 16px; height: 100px; display: flex; align-items: flex-end; gap: 4px; margin-bottom: 20px; }
+        .bar { flex: 1; border-radius: 3px 3px 0 0; transition: var(--transition); }
+        .bar:hover { opacity: 0.8; }
+        .profile-list { display: flex; flex-direction: column; gap: 10px; }
+        .profile-row { display: flex; align-items: center; gap: 12px; padding: 10px; background: rgba(255,255,255,0.02); border: 1px solid var(--border); border-radius: var(--radius-sm); }
+        .profile-avatar { width: 32px; height: 32px; border-radius: 50%; background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary)); display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 700; color: white; flex-shrink: 0; }
+        .profile-info { flex: 1; }
+        .profile-name { font-size: 12px; font-weight: 600; color: var(--text-primary); }
+        .profile-meta { font-size: 11px; color: var(--text-muted); }
+        .profile-score { font-size: 12px; font-weight: 700; color: var(--accent-secondary); }
+
+        /* LOGOS STRIP */
+        .logos { padding: 60px 40px; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); text-align: center; }
+        .logos p { font-size: 13px; color: var(--text-muted); text-transform: uppercase; letter-spacing: 2px; margin-bottom: 32px; }
+        .logo-strip { display: flex; justify-content: center; align-items: center; gap: 60px; flex-wrap: wrap; }
+        .logo-item { font-size: 16px; font-weight: 700; color: rgba(255,255,255,0.2); letter-spacing: 1px; font-family: 'Inter', sans-serif; }
+
+        /* HOW IT WORKS */
+        .how-it-works { padding: 120px 40px; max-width: 1400px; margin: 0 auto; text-align: center; }
+        .section-label { font-size: 13px; font-weight: 600; text-transform: uppercase; letter-spacing: 2px; color: var(--accent-primary); margin-bottom: 16px; }
+        .section-title { font-family: 'Playfair Display', serif; font-size: 48px; margin-bottom: 20px; color: var(--text-primary); }
+        .section-desc { font-size: 18px; color: var(--text-muted); margin-bottom: 0; max-width: 600px; margin-left: auto; margin-right: auto; }
+        .steps-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 32px; margin-top: 64px; }
+        .step-card { background: var(--card-bg); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 40px; position: relative; transition: var(--transition); text-align: left; }
+        .step-card:hover { border-color: rgba(79,124,255,0.4); background: rgba(79,124,255,0.05); transform: translateY(-4px); }
+        .step-num { font-size: 52px; font-weight: 700; background: linear-gradient(135deg, var(--accent-primary) 0%, var(--accent-secondary) 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; margin-bottom: 16px; font-family: 'Playfair Display', serif; }
+        .step-card h3 { font-size: 22px; margin-bottom: 12px; color: var(--text-primary); font-family: 'Playfair Display', serif; }
+        .step-card p { font-size: 14px; color: var(--text-muted); line-height: 1.8; }
+
+        /* FEATURES */
+        .features { padding: 120px 40px; background: rgba(79,124,255,0.02); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+        .features-container { max-width: 1400px; margin: 0 auto; text-align: center; }
+        .features-grid { display: grid; grid-template-columns: repeat(2,1fr); gap: 32px; margin-top: 64px; text-align: left; }
+        .feature-card { background: var(--card-bg); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 36px; transition: var(--transition); }
+        .feature-card:hover { border-color: rgba(79,124,255,0.4); box-shadow: 0 20px 40px rgba(79,124,255,0.12); transform: translateY(-4px); }
+        .feature-icon { width: 52px; height: 52px; background: rgba(79,124,255,0.1); border: 1px solid rgba(79,124,255,0.2); border-radius: var(--radius-sm); margin-bottom: 20px; display: flex; align-items: center; justify-content: center; }
+        .feature-card h4 { font-size: 20px; margin-bottom: 10px; color: var(--text-primary); font-weight: 600; }
+        .feature-card p { font-size: 14px; color: var(--text-muted); line-height: 1.8; margin-bottom: 16px; }
+        .feature-link { font-size: 13px; font-weight: 600; color: var(--accent-primary); text-decoration: none; }
+        .feature-link:hover { text-decoration: underline; }
+
+        /* TESTIMONIALS */
+        .testimonials { padding: 120px 40px; max-width: 1400px; margin: 0 auto; text-align: center; }
+        .testimonials-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 32px; margin-top: 64px; text-align: left; }
+        .testimonial-card { background: var(--card-bg); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 36px; transition: var(--transition); }
+        .testimonial-card:hover { border-color: rgba(0,229,160,0.3); transform: translateY(-4px); }
+        .stars { color: var(--accent-secondary); font-size: 14px; margin-bottom: 16px; letter-spacing: 2px; }
+        .testimonial-card blockquote { font-size: 15px; color: var(--text-primary); line-height: 1.8; margin-bottom: 24px; font-style: italic; }
+        .testimonial-author { display: flex; align-items: center; gap: 12px; }
+        .author-avatar { width: 40px; height: 40px; border-radius: 50%; background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary)); display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 14px; color: white; flex-shrink: 0; }
+        .author-name { font-size: 14px; font-weight: 600; color: var(--text-primary); }
+        .author-title { font-size: 12px; color: var(--text-muted); }
+
+        /* PRICING PREVIEW */
+        .pricing-preview { padding: 120px 40px; background: rgba(79,124,255,0.02); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); text-align: center; }
+        .pricing-preview-inner { max-width: 1200px; margin: 0 auto; }
+        .pricing-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 32px; margin-top: 64px; }
+        .pricing-card { background: var(--card-bg); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 40px; position: relative; transition: var(--transition); text-align: left; }
+        .pricing-card:hover { transform: translateY(-4px); }
+        .pricing-card.featured { border-color: var(--accent-primary); background: rgba(79,124,255,0.08); }
+        .pricing-badge { position: absolute; top: -14px; left: 50%; transform: translateX(-50%); background: var(--accent-secondary); color: var(--base-bg); padding: 4px 16px; border-radius: 20px; font-size: 12px; font-weight: 700; white-space: nowrap; }
+        .pricing-tier { font-size: 14px; font-weight: 600; text-transform: uppercase; letter-spacing: 1px; color: var(--text-muted); margin-bottom: 8px; }
+        .pricing-price { font-size: 52px; font-weight: 700; background: linear-gradient(135deg, var(--accent-primary) 0%, var(--accent-secondary) 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; margin-bottom: 8px; line-height: 1; }
+        .pricing-price small { font-size: 16px; color: var(--text-muted); -webkit-text-fill-color: var(--text-muted); }
+        .pricing-tagline { font-size: 14px; color: var(--text-muted); margin-bottom: 28px; }
+        .pricing-features { list-style: none; margin-bottom: 36px; }
+        .pricing-features li { padding: 10px 0; font-size: 14px; color: var(--text-muted); border-bottom: 1px solid var(--border); display: flex; align-items: center; gap: 8px; }
+        .pricing-features li::before { content: "✓"; color: var(--accent-secondary); font-weight: 700; }
+
+        /* CTA */
+        .cta-section { padding: 80px 40px 120px; }
+        .cta-box { max-width: 800px; margin: 0 auto; background: linear-gradient(135deg, rgba(79,124,255,0.12) 0%, rgba(0,229,160,0.06) 100%); border: 1px solid rgba(79,124,255,0.3); border-radius: var(--radius-lg); padding: 80px 60px; text-align: center; }
+        .cta-box h2 { font-family: 'Playfair Display', serif; font-size: 44px; margin-bottom: 16px; color: var(--text-primary); }
+        .cta-box p { font-size: 18px; color: var(--text-muted); margin-bottom: 40px; }
+        .cta-form { display: flex; gap: 12px; max-width: 480px; margin: 0 auto; }
+        .cta-form input { flex: 1; padding: 14px 18px; border: 1px solid var(--border); border-radius: var(--radius-sm); background: rgba(255,255,255,0.04); color: var(--text-primary); font-family: 'Inter', sans-serif; font-size: 14px; outline: none; }
+        .cta-form input:focus { border-color: var(--accent-primary); }
+        .cta-form input::placeholder { color: var(--text-muted); }
+
+        /* FOOTER */
+        footer { padding: 80px 40px 40px; border-top: 1px solid var(--border); background: rgba(0,0,0,0.3); }
+        .footer-inner { max-width: 1400px; margin: 0 auto; }
+        .footer-top { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr 1fr; gap: 60px; margin-bottom: 60px; }
+        .footer-brand p { font-size: 14px; color: var(--text-muted); margin-top: 16px; line-height: 1.7; max-width: 260px; }
+        .footer-col h4 { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 2px; color: var(--text-primary); margin-bottom: 20px; }
+        .footer-col ul { list-style: none; }
+        .footer-col ul li { margin-bottom: 12px; }
+        .footer-col ul li a { color: var(--text-muted); text-decoration: none; font-size: 14px; transition: var(--transition); }
+        .footer-col ul li a:hover { color: var(--accent-primary); }
+        .footer-bottom { display: flex; justify-content: space-between; align-items: center; padding-top: 40px; border-top: 1px solid var(--border); }
+        .footer-copyright { color: var(--text-muted); font-size: 13px; }
+        .footer-socials { display: flex; gap: 10px; }
+        .social-link { width: 38px; height: 38px; background: rgba(255,255,255,0.04); border: 1px solid var(--border); border-radius: var(--radius-sm); display: flex; align-items: center; justify-content: center; color: var(--text-muted); text-decoration: none; font-size: 13px; transition: var(--transition); }
+        .social-link:hover { background: var(--accent-primary); border-color: var(--accent-primary); color: white; }
+
+        /* ANIMATIONS */
+        @keyframes fadeUp { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: translateY(0); } }
+        .fade-up { animation: fadeUp 0.6s ease forwards; }
+        .fade-up-delay-1 { animation-delay: 0.1s; opacity: 0; animation-fill-mode: forwards; animation-name: fadeUp; animation-duration: 0.6s; animation-timing-function: ease; }
+        .fade-up-delay-2 { animation-delay: 0.2s; opacity: 0; animation-fill-mode: forwards; animation-name: fadeUp; animation-duration: 0.6s; animation-timing-function: ease; }
+
+        /* RESPONSIVE */
+        @media (max-width: 1024px) {
+            .footer-top { grid-template-columns: 1fr 1fr 1fr; }
+            .footer-brand { grid-column: span 3; }
+        }
+        @media (max-width: 768px) {
+            nav { padding: 16px 20px; }
+            .nav-links { display: none; }
+            .hero { grid-template-columns: 1fr; gap: 48px; padding: 120px 20px 60px; }
+            .hero-content h1 { font-size: 40px; }
+            .steps-grid, .features-grid, .testimonials-grid, .pricing-grid { grid-template-columns: 1fr; }
+            .section-title { font-size: 36px; }
+            .footer-top { grid-template-columns: 1fr 1fr; gap: 40px; }
+            .footer-brand { grid-column: span 2; }
+            .cta-box { padding: 48px 24px; }
+            .cta-box h2 { font-size: 32px; }
+            .cta-form { flex-direction: column; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+    <a href="index.html" class="logo">Ascent</a>
+    <ul class="nav-links">
+        <li><a href="features.html">Features</a></li>
+        <li><a href="pricing.html">Pricing</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="blog.html">Blog</a></li>
+        <li><a href="contact.html">Contact</a></li>
+    </ul>
+    <div class="nav-cta">
+        <a href="#" class="nav-btn">Log In</a>
+        <a href="contact.html" class="nav-btn primary">Start Free Trial</a>
+    </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+    <div class="hero-content">
+        <div class="hero-badge">
+            <span class="hero-badge-dot"></span>
+            Now with AI-powered identity resolution
+        </div>
+        <h1>Know every customer.<br><span>Act in real time.</span></h1>
+        <p>Ascent unifies your fragmented customer data into a single, actionable profile — empowering your growth and data teams to personalize at scale, reduce churn, and drive measurable revenue.</p>
+        <div class="hero-cta">
+            <a href="contact.html" class="btn btn-primary">Start Free Trial →</a>
+            <a href="features.html" class="btn btn-secondary">See How It Works</a>
+        </div>
+        <div class="hero-proof">
+            <div class="proof-stat">
+                <div class="proof-num">1,200+</div>
+                <div class="proof-label">Companies</div>
+            </div>
+            <div class="proof-divider"></div>
+            <div class="proof-stat">
+                <div class="proof-num">18B+</div>
+                <div class="proof-label">Events/month</div>
+            </div>
+            <div class="proof-divider"></div>
+            <div class="proof-stat">
+                <div class="proof-num">99.98%</div>
+                <div class="proof-label">Uptime SLA</div>
+            </div>
+        </div>
+    </div>
+    <div class="hero-visual">
+        <div class="dashboard-mock">
+            <div class="dash-header">
+                <span class="dash-title">Customer Intelligence Hub</span>
+                <span class="dash-badge">● Live</span>
+            </div>
+            <div class="metrics-row">
+                <div class="metric-box"><div class="val">94.2K</div><div class="lbl">Active Profiles</div></div>
+                <div class="metric-box"><div class="val">7.8x</div><div class="lbl">ROI Lift</div></div>
+                <div class="metric-box"><div class="val">98.6%</div><div class="lbl">Match Rate</div></div>
+            </div>
+            <div class="chart-area">
+                <div class="bar" style="height:30%;background:rgba(79,124,255,0.3);"></div>
+                <div class="bar" style="height:50%;background:rgba(79,124,255,0.4);"></div>
+                <div class="bar" style="height:40%;background:rgba(79,124,255,0.35);"></div>
+                <div class="bar" style="height:70%;background:rgba(79,124,255,0.5);"></div>
+                <div class="bar" style="height:55%;background:rgba(79,124,255,0.45);"></div>
+                <div class="bar" style="height:85%;background:rgba(79,124,255,0.6);"></div>
+                <div class="bar" style="height:65%;background:rgba(79,124,255,0.5);"></div>
+                <div class="bar" style="height:90%;background:var(--accent-primary);"></div>
+                <div class="bar" style="height:80%;background:rgba(79,124,255,0.65);"></div>
+                <div class="bar" style="height:95%;background:var(--accent-secondary);"></div>
+            </div>
+            <div class="profile-list">
+                <div class="profile-row">
+                    <div class="profile-avatar">SR</div>
+                    <div class="profile-info">
+                        <div class="profile-name">Sarah R. — VP Marketing, Foundry Labs</div>
+                        <div class="profile-meta">7 touchpoints · High intent · SaaS segment</div>
+                    </div>
+                    <div class="profile-score">96</div>
+                </div>
+                <div class="profile-row">
+                    <div class="profile-avatar">JM</div>
+                    <div class="profile-info">
+                        <div class="profile-name">James M. — Head of Growth, Patchwork</div>
+                        <div class="profile-meta">4 touchpoints · Evaluating · Mid-market</div>
+                    </div>
+                    <div class="profile-score">74</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- LOGOS -->
+<div class="logos">
+    <p>Trusted by growth teams at</p>
+    <div class="logo-strip">
+        <span class="logo-item">MERIDIAN</span>
+        <span class="logo-item">FOUNDRY</span>
+        <span class="logo-item">PATCHWORK</span>
+        <span class="logo-item">LUMINARY</span>
+        <span class="logo-item">STRATUM</span>
+        <span class="logo-item">VANTAGE CO</span>
+    </div>
+</div>
+
+<!-- HOW IT WORKS -->
+<section class="how-it-works">
+    <div class="section-label">How It Works</div>
+    <h2 class="section-title">From fragmented to unified in hours</h2>
+    <p class="section-desc">No months-long implementation. No engineering sprints. Ascent connects, resolves, and activates your data while your team focuses on growth.</p>
+    <div class="steps-grid">
+        <div class="step-card">
+            <div class="step-num">01</div>
+            <h3>Connect</h3>
+            <p>Plug in your data sources in minutes with 150+ pre-built connectors — CRM, email, web analytics, support, product telemetry. If we don't have it, use our API or Zapier bridge.</p>
+        </div>
+        <div class="step-card">
+            <div class="step-num">02</div>
+            <h3>Resolve</h3>
+            <p>Our AI identity engine stitches anonymous and known events into a single, deduplicated profile per customer — across devices, sessions, and channels — with 98.6% match accuracy.</p>
+        </div>
+        <div class="step-card">
+            <div class="step-num">03</div>
+            <h3>Activate</h3>
+            <p>Push enriched segments to your marketing stack in real time. Trigger personalized flows in HubSpot, Klaviyo, Braze, or any destination. Watch conversion rates climb.</p>
+        </div>
+    </div>
+</section>
+
+<!-- FEATURES -->
+<section class="features">
+    <div class="features-container">
+        <div class="section-label">Core Platform</div>
+        <h2 class="section-title">Built for modern data teams</h2>
+        <p class="section-desc">Ascent handles the hard parts — data quality, identity resolution, and real-time sync — so your team focuses on strategy, not plumbing.</p>
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#4F7CFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                </div>
+                <h4>Real-Time Event Streaming</h4>
+                <p>Ingest billions of behavioral events per month with sub-100ms latency. Profile updates propagate to all connected destinations the moment they happen — no batch delays, no stale data.</p>
+                <a href="features.html" class="feature-link">Learn more →</a>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#4F7CFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                </div>
+                <h4>AI Identity Resolution</h4>
+                <p>Our probabilistic and deterministic matching engine resolves fragmented identities across web, mobile, email, and offline channels — creating one trusted profile per customer, not per device.</p>
+                <a href="features.html" class="feature-link">Learn more →</a>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#4F7CFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+                </div>
+                <h4>Predictive Segmentation</h4>
+                <p>Go beyond static lists. Ascent's ML models score every profile for purchase likelihood, churn risk, LTV potential, and upsell readiness — updated continuously, not quarterly.</p>
+                <a href="features.html" class="feature-link">Learn more →</a>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#4F7CFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+                </div>
+                <h4>150+ Native Integrations</h4>
+                <p>Connect your entire stack without custom engineering. Salesforce, HubSpot, Klaviyo, Segment, Snowflake, BigQuery, and 140+ more. Bi-directional sync, not one-way dumps.</p>
+                <a href="features.html" class="feature-link">Learn more →</a>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#4F7CFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                </div>
+                <h4>Enterprise-Grade Security</h4>
+                <p>SOC 2 Type II certified. GDPR, CCPA, and HIPAA compliant. AES-256 encryption at rest, TLS 1.3 in transit. Role-based access controls and full audit logging included on every plan.</p>
+                <a href="features.html" class="feature-link">Learn more →</a>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#4F7CFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+                </div>
+                <h4>Revenue Attribution</h4>
+                <p>Close the loop between marketing spend and revenue. Multi-touch attribution models show exactly which campaigns, channels, and touchpoints drove conversions — at the customer level.</p>
+                <a href="features.html" class="feature-link">Learn more →</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials">
+    <div class="section-label">Customer Stories</div>
+    <h2 class="section-title">The teams who run on Ascent</h2>
+    <p class="section-desc">Mid-market growth teams use Ascent to replace 3–4 point solutions and unlock revenue they couldn't see before.</p>
+    <div class="testimonials-grid">
+        <div class="testimonial-card">
+            <div class="stars">★★★★★</div>
+            <blockquote>"We replaced our CDP, our enrichment tool, and our segmentation platform with Ascent. We cut 60% of our data infrastructure costs and our email conversion rate went up 34% in 90 days."</blockquote>
+            <div class="testimonial-author">
+                <div class="author-avatar">SM</div>
+                <div>
+                    <div class="author-name">Sarah Mathis</div>
+                    <div class="author-title">VP of Marketing, Foundry Labs</div>
+                </div>
+            </div>
+        </div>
+        <div class="testimonial-card">
+            <div class="stars">★★★★★</div>
+            <blockquote>"Our data team had been promising a unified customer view for 18 months. Ascent delivered it in two weeks. The identity resolution alone was worth the entire contract."</blockquote>
+            <div class="testimonial-author">
+                <div class="author-avatar">DK</div>
+                <div>
+                    <div class="author-name">Daniel Kim</div>
+                    <div class="author-title">Head of Data, Patchwork</div>
+                </div>
+            </div>
+        </div>
+        <div class="testimonial-card">
+            <div class="stars">★★★★★</div>
+            <blockquote>"Ascent's predictive churn model caught 400 at-risk accounts in Q3. Our CSM team saved $2.1M ARR in a single quarter using a segment that didn't exist before."</blockquote>
+            <div class="testimonial-author">
+                <div class="author-avatar">RJ</div>
+                <div>
+                    <div class="author-name">Rachel Johanssen</div>
+                    <div class="author-title">Chief Revenue Officer, Stratum</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- PRICING PREVIEW -->
+<section class="pricing-preview">
+    <div class="pricing-preview-inner">
+        <div class="section-label">Pricing</div>
+        <h2 class="section-title">Simple, transparent pricing</h2>
+        <p class="section-desc">No seat limits. No data caps hidden in fine print. Pay for the profiles you activate, not the data you store.</p>
+        <div class="pricing-grid">
+            <div class="pricing-card">
+                <div class="pricing-tier">Starter</div>
+                <div class="pricing-price">$299<small>/mo</small></div>
+                <div class="pricing-tagline">For early-stage teams getting started with CDP</div>
+                <ul class="pricing-features">
+                    <li>Up to 100K unified profiles</li>
+                    <li>10 data sources</li>
+                    <li>50 native integrations</li>
+                    <li>Basic identity resolution</li>
+                    <li>Email & chat support</li>
+                </ul>
+                <a href="contact.html" class="btn btn-secondary" style="width:100%;justify-content:center;">Start Free Trial</a>
+            </div>
+            <div class="pricing-card featured">
+                <div class="pricing-badge">Most Popular</div>
+                <div class="pricing-tier">Growth</div>
+                <div class="pricing-price">$899<small>/mo</small></div>
+                <div class="pricing-tagline">For scaling teams that need real-time activation</div>
+                <ul class="pricing-features">
+                    <li>Up to 1M unified profiles</li>
+                    <li>Unlimited data sources</li>
+                    <li>All 150+ integrations</li>
+                    <li>AI identity resolution</li>
+                    <li>Predictive segmentation</li>
+                    <li>Priority support + SLA</li>
+                </ul>
+                <a href="contact.html" class="btn btn-primary" style="width:100%;justify-content:center;">Start Free Trial</a>
+            </div>
+            <div class="pricing-card">
+                <div class="pricing-tier">Enterprise</div>
+                <div class="pricing-price" style="font-size:36px;margin-top:8px;">Custom</div>
+                <div class="pricing-tagline">For large teams with complex requirements</div>
+                <ul class="pricing-features">
+                    <li>Unlimited profiles</li>
+                    <li>Custom data residency</li>
+                    <li>Dedicated infrastructure</li>
+                    <li>HIPAA & custom compliance</li>
+                    <li>Dedicated CSM</li>
+                    <li>Custom SLA up to 99.99%</li>
+                </ul>
+                <a href="contact.html" class="btn btn-secondary" style="width:100%;justify-content:center;">Contact Sales</a>
+            </div>
+        </div>
+        <p style="margin-top:32px;font-size:14px;color:var(--text-muted);">All plans include a 14-day free trial. No credit card required. <a href="pricing.html" style="color:var(--accent-primary);text-decoration:none;">See full comparison →</a></p>
+    </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section">
+    <div class="cta-box">
+        <h2>Ready to know your customers?</h2>
+        <p>Join 1,200+ growth teams using Ascent to unify data, reduce churn, and drive revenue at scale.</p>
+        <form class="cta-form" onsubmit="event.preventDefault();">
+            <input type="email" placeholder="Enter your work email" required>
+            <a href="contact.html" class="btn btn-primary">Get Started Free</a>
+        </form>
+        <p style="margin-top:16px;font-size:13px;color:var(--text-muted);">14-day free trial · No credit card · Setup in 15 minutes</p>
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+    <div class="footer-inner">
+        <div class="footer-top">
+            <div class="footer-brand">
+                <a href="index.html" class="logo" style="font-size:20px;">Ascent</a>
+                <p>The customer data platform built for growth teams at mid-market companies. Unify, resolve, and activate your customer data — without the enterprise price tag.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Product</h4>
+                <ul>
+                    <li><a href="features.html">Features</a></li>
+                    <li><a href="pricing.html">Pricing</a></li>
+                    <li><a href="features.html#integrations">Integrations</a></li>
+                    <li><a href="features.html#security">Security</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Company</h4>
+                <ul>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="blog.html">Blog</a></li>
+                    <li><a href="about.html#careers">Careers</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Resources</h4>
+                <ul>
+                    <li><a href="#">Documentation</a></li>
+                    <li><a href="#">API Reference</a></li>
+                    <li><a href="#">Status Page</a></li>
+                    <li><a href="#">Changelog</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Legal</h4>
+                <ul>
+                    <li><a href="#">Privacy Policy</a></li>
+                    <li><a href="#">Terms of Service</a></li>
+                    <li><a href="#">DPA</a></li>
+                    <li><a href="#">Security</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p class="footer-copyright">&copy; 2026 Ascent, Inc. All rights reserved.</p>
+            <div class="footer-socials">
+                <a href="#" class="social-link">𝕏</a>
+                <a href="#" class="social-link">in</a>
+                <a href="#" class="social-link">gh</a>
+            </div>
+        </div>
+    </div>
+</footer>
+
+</body>
+</html>

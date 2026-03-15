@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blog — Ascent Customer Data Platform</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        :root{--base-bg:#0A0D14;--accent-primary:#4F7CFF;--accent-secondary:#00E5A0;--text-primary:#F0F2F8;--text-muted:#6B7280;--border:rgba(255,255,255,0.08);--card-bg:rgba(255,255,255,0.02);--radius-lg:16px;--radius-sm:8px;--transition:all 0.3s cubic-bezier(0.4,0,0.2,1);}
+        *{margin:0;padding:0;box-sizing:border-box;}
+        html{scroll-behavior:smooth;}
+        body{background:var(--base-bg);color:var(--text-primary);font-family:'Inter',system-ui,sans-serif;line-height:1.6;}
+        nav{position:fixed;top:0;left:0;right:0;z-index:1000;padding:16px 40px;background:rgba(10,13,20,0.85);backdrop-filter:blur(12px);border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;}
+        .logo{font-size:24px;font-weight:700;background:linear-gradient(135deg,var(--accent-primary) 0%,var(--accent-secondary) 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;font-family:'Playfair Display',serif;text-decoration:none;}
+        .nav-links{display:flex;gap:36px;list-style:none;}
+        .nav-links a{color:var(--text-muted);text-decoration:none;font-size:14px;font-weight:500;transition:var(--transition);}
+        .nav-links a:hover,.nav-links a.active{color:var(--accent-primary);}
+        .nav-cta{display:flex;gap:12px;}
+        .nav-btn{padding:8px 20px;border-radius:var(--radius-sm);border:1px solid var(--border);background:transparent;color:var(--text-primary);font-size:14px;font-weight:600;cursor:pointer;transition:var(--transition);text-decoration:none;display:inline-flex;align-items:center;}
+        .nav-btn:hover{border-color:var(--accent-primary);color:var(--accent-primary);}
+        .nav-btn.primary{background:var(--accent-primary);border-color:var(--accent-primary);color:white;}
+        .nav-btn.primary:hover{background:transparent;color:var(--accent-primary);}
+        .btn{padding:14px 32px;border-radius:var(--radius-sm);border:1px solid var(--border);font-size:15px;font-weight:600;cursor:pointer;transition:var(--transition);font-family:'Inter',sans-serif;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:8px;}
+        .btn-primary{background:var(--accent-primary);border-color:var(--accent-primary);color:white;}
+        .btn-primary:hover{transform:translateY(-2px);box-shadow:0 12px 32px rgba(79,124,255,0.35);}
+        .section-label{font-size:13px;font-weight:600;text-transform:uppercase;letter-spacing:2px;color:var(--accent-primary);margin-bottom:16px;}
+
+        .page-hero{padding:160px 40px 80px;text-align:center;max-width:800px;margin:0 auto;}
+        .page-hero h1{font-family:'Playfair Display',serif;font-size:60px;line-height:1.1;margin-bottom:24px;}
+        .page-hero p{font-size:18px;color:var(--text-muted);}
+
+        /* FEATURED POST */
+        .featured-post{padding:40px 40px 0;max-width:1400px;margin:0 auto;}
+        .featured-card{background:var(--card-bg);border:1px solid var(--border);border-radius:var(--radius-lg);overflow:hidden;display:grid;grid-template-columns:1fr 1fr;transition:var(--transition);}
+        .featured-card:hover{border-color:rgba(79,124,255,0.4);transform:translateY(-4px);}
+        .featured-image{background:linear-gradient(135deg,rgba(79,124,255,0.2) 0%,rgba(0,229,160,0.1) 100%);min-height:380px;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;}
+        .featured-image img{width:100%;height:100%;object-fit:cover;}
+        .featured-image-placeholder{font-size:80px;opacity:0.3;}
+        .featured-content{padding:52px;}
+        .post-meta{display:flex;align-items:center;gap:12px;margin-bottom:20px;}
+        .post-tag{padding:4px 12px;border-radius:20px;font-size:12px;font-weight:600;}
+        .tag-blue{background:rgba(79,124,255,0.15);color:var(--accent-primary);}
+        .tag-teal{background:rgba(0,229,160,0.15);color:var(--accent-secondary);}
+        .tag-purple{background:rgba(155,89,182,0.15);color:#9B59B6;}
+        .tag-orange{background:rgba(243,156,18,0.15);color:#F39C12;}
+        .post-date{font-size:13px;color:var(--text-muted);}
+        .post-read{font-size:13px;color:var(--text-muted);}
+        .featured-content h2{font-family:'Playfair Display',serif;font-size:36px;line-height:1.2;margin-bottom:16px;color:var(--text-primary);}
+        .featured-content p{font-size:16px;color:var(--text-muted);line-height:1.8;margin-bottom:28px;}
+        .post-author{display:flex;align-items:center;gap:12px;}
+        .author-avatar{width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px;color:white;flex-shrink:0;}
+        .author-name{font-size:14px;font-weight:600;color:var(--text-primary);}
+        .author-title{font-size:12px;color:var(--text-muted);}
+
+        /* BLOG GRID */
+        .blog-section{padding:80px 40px;max-width:1400px;margin:0 auto;}
+        .blog-filters{display:flex;gap:10px;margin-bottom:48px;flex-wrap:wrap;}
+        .filter-btn{padding:8px 18px;border-radius:20px;border:1px solid var(--border);background:transparent;color:var(--text-muted);font-size:13px;font-weight:500;cursor:pointer;transition:var(--transition);}
+        .filter-btn:hover,.filter-btn.active{background:var(--accent-primary);border-color:var(--accent-primary);color:white;}
+        .blog-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;}
+        .blog-card{background:var(--card-bg);border:1px solid var(--border);border-radius:var(--radius-lg);overflow:hidden;transition:var(--transition);}
+        .blog-card:hover{border-color:rgba(79,124,255,0.4);transform:translateY(-4px);box-shadow:0 20px 40px rgba(79,124,255,0.1);}
+        .blog-card-image{height:200px;background:linear-gradient(135deg,rgba(79,124,255,0.15) 0%,rgba(0,229,160,0.08) 100%);display:flex;align-items:center;justify-content:center;font-size:52px;position:relative;overflow:hidden;}
+        .blog-card-image img{width:100%;height:100%;object-fit:cover;}
+        .blog-card-content{padding:28px;}
+        .blog-card-content h3{font-size:20px;font-weight:600;color:var(--text-primary);margin-bottom:12px;line-height:1.4;font-family:'Playfair Display',serif;}
+        .blog-card-content p{font-size:14px;color:var(--text-muted);line-height:1.7;margin-bottom:20px;}
+        .blog-card-footer{display:flex;align-items:center;justify-content:space-between;}
+        .read-link{font-size:13px;font-weight:600;color:var(--accent-primary);text-decoration:none;}
+        .read-link:hover{text-decoration:underline;}
+
+        /* NEWSLETTER */
+        .newsletter{padding:80px 40px;background:rgba(79,124,255,0.02);border-top:1px solid var(--border);}
+        .newsletter-inner{max-width:600px;margin:0 auto;text-align:center;}
+        .newsletter-inner h2{font-family:'Playfair Display',serif;font-size:40px;margin-bottom:16px;}
+        .newsletter-inner p{font-size:16px;color:var(--text-muted);margin-bottom:32px;}
+        .newsletter-form{display:flex;gap:12px;}
+        .newsletter-form input{flex:1;padding:14px 18px;border:1px solid var(--border);border-radius:var(--radius-sm);background:rgba(255,255,255,0.04);color:var(--text-primary);font-family:'Inter',sans-serif;font-size:14px;outline:none;}
+        .newsletter-form input:focus{border-color:var(--accent-primary);}
+        .newsletter-form input::placeholder{color:var(--text-muted);}
+
+        footer{padding:80px 40px 40px;border-top:1px solid var(--border);background:rgba(0,0,0,0.3);}
+        .footer-inner{max-width:1400px;margin:0 auto;}
+        .footer-top{display:grid;grid-template-columns:2fr 1fr 1fr 1fr 1fr;gap:60px;margin-bottom:60px;}
+        .footer-brand p{font-size:14px;color:var(--text-muted);margin-top:16px;line-height:1.7;max-width:260px;}
+        .footer-col h4{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:2px;color:var(--text-primary);margin-bottom:20px;}
+        .footer-col ul{list-style:none;}
+        .footer-col ul li{margin-bottom:12px;}
+        .footer-col ul li a{color:var(--text-muted);text-decoration:none;font-size:14px;transition:var(--transition);}
+        .footer-col ul li a:hover{color:var(--accent-primary);}
+        .footer-bottom{display:flex;justify-content:space-between;align-items:center;padding-top:40px;border-top:1px solid var(--border);}
+        .footer-copyright{color:var(--text-muted);font-size:13px;}
+        .footer-socials{display:flex;gap:10px;}
+        .social-link{width:38px;height:38px;background:rgba(255,255,255,0.04);border:1px solid var(--border);border-radius:var(--radius-sm);display:flex;align-items:center;justify-content:center;color:var(--text-muted);text-decoration:none;font-size:13px;transition:var(--transition);}
+        .social-link:hover{background:var(--accent-primary);border-color:var(--accent-primary);color:white;}
+        @media(max-width:768px){
+            nav{padding:16px 20px;}.nav-links{display:none;}
+            .page-hero{padding:120px 20px 60px;}.page-hero h1{font-size:40px;}
+            .featured-card{grid-template-columns:1fr;}
+            .featured-image{min-height:200px;}
+            .blog-grid{grid-template-columns:1fr;}
+            .newsletter-form{flex-direction:column;}
+            .footer-top{grid-template-columns:1fr 1fr;gap:40px;}
+        }
+    </style>
+</head>
+<body>
+
+<nav>
+    <a href="index.html" class="logo">Ascent</a>
+    <ul class="nav-links">
+        <li><a href="features.html">Features</a></li>
+        <li><a href="pricing.html">Pricing</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="blog.html" class="active">Blog</a></li>
+        <li><a href="contact.html">Contact</a></li>
+    </ul>
+    <div class="nav-cta">
+        <a href="#" class="nav-btn">Log In</a>
+        <a href="contact.html" class="nav-btn primary">Start Free Trial</a>
+    </div>
+</nav>
+
+<section class="page-hero">
+    <div class="section-label">The Ascent Blog</div>
+    <h1>Data, growth, and the space in between</h1>
+    <p>Practical thinking on customer data strategy, growth engineering, and the tools that power modern marketing teams.</p>
+</section>
+
+<!-- FEATURED -->
+<section class="featured-post">
+    <div class="featured-card">
+        <div class="featured-image">
+            <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=800&auto=format&fit=crop&q=80" alt="Data dashboard" onerror="this.style.display='none'">
+            <div class="featured-image-placeholder" style="position:absolute;">📊</div>
+        </div>
+        <div class="featured-content">
+            <div class="post-meta">
+                <span class="post-tag tag-blue">Strategy</span>
+                <span class="post-date">January 14, 2026</span>
+                <span class="post-read">· 9 min read</span>
+            </div>
+            <h2>Why "data-driven marketing" is still mostly fiction — and how to change that</h2>
+            <p>Every growth team claims to be data-driven. But when you look under the hood, most are making decisions based on 48-hour-old batch exports and gut instinct. Here's what actually data-driven marketing requires — and why it's more achievable than you think.</p>
+            <div class="post-author">
+                <div class="author-avatar" style="background:linear-gradient(135deg,#4F7CFF,#2B4FC7);">MR</div>
+                <div>
+                    <div class="author-name">Marcus Reid</div>
+                    <div class="author-title">CEO, Ascent</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- BLOG GRID -->
+<section class="blog-section">
+    <div class="blog-filters">
+        <button class="filter-btn active">All</button>
+        <button class="filter-btn">Strategy</button>
+        <button class="filter-btn">Engineering</button>
+        <button class="filter-btn">Customer Stories</button>
+        <button class="filter-btn">Product Updates</button>
+        <button class="filter-btn">Data Science</button>
+    </div>
+
+    <div class="blog-grid">
+        <div class="blog-card">
+            <div class="blog-card-image">
+                <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=600&auto=format&fit=crop&q=80" alt="Identity resolution" onerror="this.style.display='none';this.parentElement.innerHTML='🔗';">
+            </div>
+            <div class="blog-card-content">
+                <div class="post-meta" style="margin-bottom:12px;">
+                    <span class="post-tag tag-teal">Engineering</span>
+                    <span class="post-date">January 8, 2026</span>
+                </div>
+                <h3>How we built our identity resolution engine to handle 18B events/month</h3>
+                <p>A deep dive into the architecture decisions behind Ascent's probabilistic identity graph — including why we chose an event-sourced model and how we achieve 98.6% match accuracy at scale.</p>
+                <div class="blog-card-footer">
+                    <div class="post-meta" style="margin:0;">
+                        <div class="author-avatar" style="width:28px;height:28px;font-size:11px;background:linear-gradient(135deg,#00E5A0,#00A36C);">JC</div>
+                        <span style="font-size:13px;color:var(--text-muted);margin-left:8px;">Jana Chen · 12 min read</span>
+                    </div>
+                    <a href="#" class="read-link">Read →</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="blog-card">
+            <div class="blog-card-image">
+                <img src="https://images.unsplash.com/photo-1504868584819-f8e8b4b6d7e3?w=600&auto=format&fit=crop&q=80" alt="Churn prediction" onerror="this.style.display='none';this.parentElement.innerHTML='📉';">
+            </div>
+            <div class="blog-card-content">
+                <div class="post-meta" style="margin-bottom:12px;">
+                    <span class="post-tag tag-orange">Customer Stories</span>
+                    <span class="post-date">December 19, 2025</span>
+                </div>
+                <h3>How Stratum saved $2.1M ARR in a single quarter with churn prediction</h3>
+                <p>Rachel Johanssen, CRO of Stratum, shares how her CS team used Ascent's predictive scoring to identify 400 at-risk accounts before they churned — and what they did about it.</p>
+                <div class="blog-card-footer">
+                    <div class="post-meta" style="margin:0;">
+                        <div class="author-avatar" style="width:28px;height:28px;font-size:11px;background:linear-gradient(135deg,#F39C12,#D68910);">LO</div>
+                        <span style="font-size:13px;color:var(--text-muted);margin-left:8px;">Lauren O'Brien · 6 min read</span>
+                    </div>
+                    <a href="#" class="read-link">Read →</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="blog-card">
+            <div class="blog-card-image">
+                <img src="https://images.unsplash.com/photo-1555421689-491a97ff2040?w=600&auto=format&fit=crop&q=80" alt="CDP guide" onerror="this.style.display='none';this.parentElement.innerHTML='📚';">
+            </div>
+            <div class="blog-card-content">
+                <div class="post-meta" style="margin-bottom:12px;">
+                    <span class="post-tag tag-blue">Strategy</span>
+                    <span class="post-date">December 10, 2025</span>
+                </div>
+                <h3>The mid-market CDP buyer's guide: what to look for, what to avoid</h3>
+                <p>If you're evaluating CDPs for a company with 100–5,000 employees, this guide is for you. We cover what actually matters, what features are enterprise theater, and how to run a proper evaluation in 3 weeks.</p>
+                <div class="blog-card-footer">
+                    <div class="post-meta" style="margin:0;">
+                        <div class="author-avatar" style="width:28px;height:28px;font-size:11px;background:linear-gradient(135deg,#4F7CFF,#2B4FC7);">AL</div>
+                        <span style="font-size:13px;color:var(--text-muted);margin-left:8px;">Aiden Lee · 15 min read</span>
+                    </div>
+                    <a href="#" class="read-link">Read →</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="blog-card">
+            <div class="blog-card-image">
+                <img src="https://images.unsplash.com/photo-1558494949-ef010cbdcc31?w=600&auto=format&fit=crop&q=80" alt="Real-time data" onerror="this.style.display='none';this.parentElement.innerHTML='⚡';">
+            </div>
+            <div class="blog-card-content">
+                <div class="post-meta" style="margin-bottom:12px;">
+                    <span class="post-tag tag-teal">Product Update</span>
+                    <span class="post-date">November 28, 2025</span>
+                </div>
+                <h3>Introducing Warehouse Sync: Ascent profiles in Snowflake, BigQuery, and Redshift</h3>
+                <p>Today we're launching bi-directional warehouse sync — so your Ascent profiles live natively in your data warehouse, and warehouse data enriches your profiles in real time. Here's everything you need to know.</p>
+                <div class="blog-card-footer">
+                    <div class="post-meta" style="margin:0;">
+                        <div class="author-avatar" style="width:28px;height:28px;font-size:11px;background:linear-gradient(135deg,#F39C12,#D68910);">TM</div>
+                        <span style="font-size:13px;color:var(--text-muted);margin-left:8px;">Tyler Morrison · 7 min read</span>
+                    </div>
+                    <a href="#" class="read-link">Read →</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="blog-card">
+            <div class="blog-card-image">
+                <img src="https://images.unsplash.com/photo-1551434678-e076c223a692?w=600&auto=format&fit=crop&q=80" alt="Team analytics" onerror="this.style.display='none';this.parentElement.innerHTML='👥';">
+            </div>
+            <div class="blog-card-content">
+                <div class="post-meta" style="margin-bottom:12px;">
+                    <span class="post-tag tag-purple">Data Science</span>
+                    <span class="post-date">November 14, 2025</span>
+                </div>
+                <h3>LTV prediction at scale: the model architecture behind Ascent's scoring engine</h3>
+                <p>How do you build a LTV model that works across thousands of different customer types, business models, and sales cycles? Our ML team explains the ensemble approach that powers our predictive scores.</p>
+                <div class="blog-card-footer">
+                    <div class="post-meta" style="margin:0;">
+                        <div class="author-avatar" style="width:28px;height:28px;font-size:11px;background:linear-gradient(135deg,#00E5A0,#00A36C);">JC</div>
+                        <span style="font-size:13px;color:var(--text-muted);margin-left:8px;">Jana Chen · 18 min read</span>
+                    </div>
+                    <a href="#" class="read-link">Read →</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="blog-card">
+            <div class="blog-card-image">
+                <img src="https://images.unsplash.com/photo-1573164713988-8665fc963095?w=600&auto=format&fit=crop&q=80" alt="GDPR compliance" onerror="this.style.display='none';this.parentElement.innerHTML='🔒';">
+            </div>
+            <div class="blog-card-content">
+                <div class="post-meta" style="margin-bottom:12px;">
+                    <span class="post-tag tag-blue">Strategy</span>
+                    <span class="post-date">October 30, 2025</span>
+                </div>
+                <h3>GDPR in 2026: what every growth marketer needs to know about consent and CDPs</h3>
+                <p>The enforcement landscape changed in 2025. If your CDP isn't handling consent signals in real time and propagating opt-outs automatically, you're likely out of compliance. Here's what to check and fix.</p>
+                <div class="blog-card-footer">
+                    <div class="post-meta" style="margin:0;">
+                        <div class="author-avatar" style="width:28px;height:28px;font-size:11px;background:linear-gradient(135deg,#E74C3C,#922B21);">RV</div>
+                        <span style="font-size:13px;color:var(--text-muted);margin-left:8px;">Raj Varma · 10 min read</span>
+                    </div>
+                    <a href="#" class="read-link">Read →</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- NEWSLETTER -->
+<section class="newsletter">
+    <div class="newsletter-inner">
+        <div class="section-label">Newsletter</div>
+        <h2>The Data Signal</h2>
+        <p>Bi-weekly insights on customer data strategy, growth engineering, and what's actually working for teams using Ascent. No fluff. Straight to the point.</p>
+        <form class="newsletter-form" onsubmit="event.preventDefault();">
+            <input type="email" placeholder="Enter your work email" required>
+            <a href="#" class="btn btn-primary">Subscribe</a>
+        </form>
+        <p style="margin-top:16px;font-size:13px;color:var(--text-muted);">3,400+ data and growth professionals. Unsubscribe anytime.</p>
+    </div>
+</section>
+
+<footer>
+    <div class="footer-inner">
+        <div class="footer-top">
+            <div class="footer-brand">
+                <a href="index.html" class="logo" style="font-size:20px;">Ascent</a>
+                <p>The customer data platform built for growth teams at mid-market companies.</p>
+            </div>
+            <div class="footer-col"><h4>Product</h4><ul><li><a href="features.html">Features</a></li><li><a href="pricing.html">Pricing</a></li><li><a href="features.html#integrations">Integrations</a></li><li><a href="features.html#security">Security</a></li></ul></div>
+            <div class="footer-col"><h4>Company</h4><ul><li><a href="about.html">About</a></li><li><a href="blog.html">Blog</a></li><li><a href="about.html#careers">Careers</a></li><li><a href="contact.html">Contact</a></li></ul></div>
+            <div class="footer-col"><h4>Resources</h4><ul><li><a href="#">Documentation</a></li><li><a href="#">API Reference</a></li><li><a href="#">Status Page</a></li><li><a href="#">Changelog</a></li></ul></div>
+            <div class="footer-col"><h4>Legal</h4><ul><li><a href="#">Privacy Policy</a></li><li><a href="#">Terms of Service</a></li><li><a href="#">DPA</a></li><li><a href="#">Security</a></li></ul></div>
+        </div>
+        <div class="footer-bottom">
+            <p class="footer-copyright">&copy; 2026 Ascent, Inc. All rights reserved.</p>
+            <div class="footer-socials">
+                <a href="#" class="social-link">𝕏</a>
+                <a href="#" class="social-link">in</a>
+                <a href="#" class="social-link">gh</a>
+            </div>
+        </div>
+    </div>
+</footer>
+</body>
+</html>

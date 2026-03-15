@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Features — Ascent Customer Data Platform</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        :root { --base-bg:#0A0D14; --accent-primary:#4F7CFF; --accent-secondary:#00E5A0; --text-primary:#F0F2F8; --text-muted:#6B7280; --border:rgba(255,255,255,0.08); --card-bg:rgba(255,255,255,0.02); --radius-lg:16px; --radius-sm:8px; --transition:all 0.3s cubic-bezier(0.4,0,0.2,1); }
+        *{margin:0;padding:0;box-sizing:border-box;}
+        html{scroll-behavior:smooth;}
+        body{background:var(--base-bg);color:var(--text-primary);font-family:'Inter',system-ui,sans-serif;line-height:1.6;}
+        nav{position:fixed;top:0;left:0;right:0;z-index:1000;padding:16px 40px;background:rgba(10,13,20,0.85);backdrop-filter:blur(12px);border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;}
+        .logo{font-size:24px;font-weight:700;background:linear-gradient(135deg,var(--accent-primary) 0%,var(--accent-secondary) 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;font-family:'Playfair Display',serif;text-decoration:none;}
+        .nav-links{display:flex;gap:36px;list-style:none;}
+        .nav-links a{color:var(--text-muted);text-decoration:none;font-size:14px;font-weight:500;transition:var(--transition);}
+        .nav-links a:hover,.nav-links a.active{color:var(--accent-primary);}
+        .nav-cta{display:flex;gap:12px;}
+        .nav-btn{padding:8px 20px;border-radius:var(--radius-sm);border:1px solid var(--border);background:transparent;color:var(--text-primary);font-size:14px;font-weight:600;cursor:pointer;transition:var(--transition);text-decoration:none;display:inline-flex;align-items:center;}
+        .nav-btn:hover{border-color:var(--accent-primary);color:var(--accent-primary);}
+        .nav-btn.primary{background:var(--accent-primary);border-color:var(--accent-primary);color:white;}
+        .nav-btn.primary:hover{background:transparent;color:var(--accent-primary);}
+        .btn{padding:14px 32px;border-radius:var(--radius-sm);border:1px solid var(--border);font-size:15px;font-weight:600;cursor:pointer;transition:var(--transition);font-family:'Inter',sans-serif;text-decoration:none;display:inline-flex;align-items:center;gap:8px;}
+        .btn-primary{background:var(--accent-primary);border-color:var(--accent-primary);color:white;}
+        .btn-primary:hover{transform:translateY(-2px);box-shadow:0 12px 32px rgba(79,124,255,0.35);}
+        .btn-secondary{background:transparent;border-color:var(--border);color:var(--text-primary);}
+        .btn-secondary:hover{border-color:var(--accent-primary);color:var(--accent-primary);}
+        .section-label{font-size:13px;font-weight:600;text-transform:uppercase;letter-spacing:2px;color:var(--accent-primary);margin-bottom:16px;}
+        .section-title{font-family:'Playfair Display',serif;font-size:48px;margin-bottom:20px;color:var(--text-primary);}
+        .section-desc{font-size:18px;color:var(--text-muted);max-width:640px;}
+
+        /* PAGE HERO */
+        .page-hero{padding:160px 40px 80px;max-width:1400px;margin:0 auto;text-align:center;}
+        .page-hero .section-desc{margin:0 auto 48px;}
+        .page-hero h1{font-family:'Playfair Display',serif;font-size:64px;line-height:1.1;margin-bottom:24px;color:var(--text-primary);}
+        .page-hero h1 span{background:linear-gradient(135deg,var(--accent-primary) 0%,var(--accent-secondary) 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+
+        /* FEATURE CATEGORIES */
+        .feature-section{padding:100px 40px;max-width:1400px;margin:0 auto;}
+        .feature-section+.feature-section{border-top:1px solid var(--border);}
+        .feature-layout{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center;}
+        .feature-layout.reverse{direction:rtl;}
+        .feature-layout.reverse>*{direction:ltr;}
+        .feature-content .section-label{display:block;margin-bottom:16px;}
+        .feature-content h2{font-family:'Playfair Display',serif;font-size:40px;margin-bottom:20px;color:var(--text-primary);}
+        .feature-content p{font-size:16px;color:var(--text-muted);line-height:1.8;margin-bottom:32px;}
+        .feature-list{list-style:none;margin-bottom:36px;}
+        .feature-list li{padding:12px 0;font-size:15px;color:var(--text-muted);border-bottom:1px solid var(--border);display:flex;align-items:flex-start;gap:12px;}
+        .feature-list li::before{content:"✓";color:var(--accent-secondary);font-weight:700;flex-shrink:0;margin-top:2px;}
+        .feature-visual{background:rgba(255,255,255,0.03);border:1px solid var(--border);border-radius:var(--radius-lg);padding:32px;min-height:320px;display:flex;flex-direction:column;gap:16px;position:relative;overflow:hidden;}
+        .feature-visual::after{content:'';position:absolute;bottom:-60px;right:-60px;width:200px;height:200px;background:radial-gradient(circle,rgba(79,124,255,0.15) 0%,transparent 70%);pointer-events:none;}
+        .vis-row{display:flex;align-items:center;gap:12px;padding:14px;background:rgba(255,255,255,0.03);border:1px solid var(--border);border-radius:var(--radius-sm);}
+        .vis-icon{width:36px;height:36px;border-radius:var(--radius-sm);display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:16px;}
+        .vis-icon.blue{background:rgba(79,124,255,0.15);}
+        .vis-icon.teal{background:rgba(0,229,160,0.15);}
+        .vis-text{flex:1;}
+        .vis-title{font-size:13px;font-weight:600;color:var(--text-primary);}
+        .vis-sub{font-size:11px;color:var(--text-muted);}
+        .vis-val{font-size:14px;font-weight:700;}
+        .vis-val.green{color:var(--accent-secondary);}
+        .vis-val.blue{color:var(--accent-primary);}
+        .progress-row{display:flex;flex-direction:column;gap:8px;margin-top:4px;}
+        .progress-item{display:flex;align-items:center;gap:10px;}
+        .progress-label{font-size:12px;color:var(--text-muted);width:100px;flex-shrink:0;}
+        .progress-bar{flex:1;height:6px;background:rgba(255,255,255,0.06);border-radius:3px;overflow:hidden;}
+        .progress-fill{height:100%;border-radius:3px;}
+        .progress-fill.blue{background:var(--accent-primary);}
+        .progress-fill.teal{background:var(--accent-secondary);}
+        .progress-pct{font-size:12px;color:var(--text-muted);width:36px;text-align:right;}
+
+        /* ALL FEATURES GRID */
+        .all-features{padding:100px 40px;background:rgba(79,124,255,0.02);border-top:1px solid var(--border);border-bottom:1px solid var(--border);}
+        .all-features-inner{max-width:1400px;margin:0 auto;text-align:center;}
+        .features-grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:64px;text-align:left;}
+        .feat-card{background:var(--card-bg);border:1px solid var(--border);border-radius:var(--radius-lg);padding:32px;transition:var(--transition);}
+        .feat-card:hover{border-color:rgba(79,124,255,0.4);transform:translateY(-4px);box-shadow:0 20px 40px rgba(79,124,255,0.1);}
+        .feat-icon{width:48px;height:48px;background:rgba(79,124,255,0.1);border:1px solid rgba(79,124,255,0.2);border-radius:var(--radius-sm);display:flex;align-items:center;justify-content:center;margin-bottom:20px;}
+        .feat-card h4{font-size:18px;font-weight:600;color:var(--text-primary);margin-bottom:10px;}
+        .feat-card p{font-size:14px;color:var(--text-muted);line-height:1.7;}
+
+        /* INTEGRATIONS */
+        .integrations{padding:100px 40px;max-width:1400px;margin:0 auto;}
+        .integrations-header{text-align:center;margin-bottom:64px;}
+        .integration-cats{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;}
+        .int-cat{background:var(--card-bg);border:1px solid var(--border);border-radius:var(--radius-lg);padding:28px;}
+        .int-cat h4{font-size:14px;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:var(--text-primary);margin-bottom:16px;}
+        .int-list{display:flex;flex-wrap:wrap;gap:8px;}
+        .int-tag{padding:5px 12px;background:rgba(255,255,255,0.04);border:1px solid var(--border);border-radius:20px;font-size:12px;color:var(--text-muted);}
+
+        /* SECURITY */
+        .security-section{padding:100px 40px;background:rgba(79,124,255,0.02);border-top:1px solid var(--border);}
+        .security-inner{max-width:1400px;margin:0 auto;}
+        .security-grid{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center;}
+        .compliance-badges{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-top:32px;}
+        .badge-card{background:var(--card-bg);border:1px solid var(--border);border-radius:var(--radius-sm);padding:24px;text-align:center;}
+        .badge-title{font-size:16px;font-weight:700;color:var(--text-primary);margin-bottom:6px;}
+        .badge-sub{font-size:12px;color:var(--text-muted);}
+
+        /* CTA STRIP */
+        .cta-strip{padding:80px 40px;text-align:center;}
+        .cta-box{max-width:800px;margin:0 auto;background:linear-gradient(135deg,rgba(79,124,255,0.12) 0%,rgba(0,229,160,0.06) 100%);border:1px solid rgba(79,124,255,0.3);border-radius:var(--radius-lg);padding:72px 60px;}
+        .cta-box h2{font-family:'Playfair Display',serif;font-size:44px;margin-bottom:16px;color:var(--text-primary);}
+        .cta-box p{font-size:18px;color:var(--text-muted);margin-bottom:40px;}
+
+        /* FOOTER */
+        footer{padding:80px 40px 40px;border-top:1px solid var(--border);background:rgba(0,0,0,0.3);}
+        .footer-inner{max-width:1400px;margin:0 auto;}
+        .footer-top{display:grid;grid-template-columns:2fr 1fr 1fr 1fr 1fr;gap:60px;margin-bottom:60px;}
+        .footer-brand p{font-size:14px;color:var(--text-muted);margin-top:16px;line-height:1.7;max-width:260px;}
+        .footer-col h4{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:2px;color:var(--text-primary);margin-bottom:20px;}
+        .footer-col ul{list-style:none;}
+        .footer-col ul li{margin-bottom:12px;}
+        .footer-col ul li a{color:var(--text-muted);text-decoration:none;font-size:14px;transition:var(--transition);}
+        .footer-col ul li a:hover{color:var(--accent-primary);}
+        .footer-bottom{display:flex;justify-content:space-between;align-items:center;padding-top:40px;border-top:1px solid var(--border);}
+        .footer-copyright{color:var(--text-muted);font-size:13px;}
+        .footer-socials{display:flex;gap:10px;}
+        .social-link{width:38px;height:38px;background:rgba(255,255,255,0.04);border:1px solid var(--border);border-radius:var(--radius-sm);display:flex;align-items:center;justify-content:center;color:var(--text-muted);text-decoration:none;font-size:13px;transition:var(--transition);}
+        .social-link:hover{background:var(--accent-primary);border-color:var(--accent-primary);color:white;}
+        @media(max-width:768px){
+            nav{padding:16px 20px;}
+            .nav-links{display:none;}
+            .page-hero{padding:120px 20px 60px;}
+            .page-hero h1{font-size:40px;}
+            .feature-layout,.feature-layout.reverse{grid-template-columns:1fr;direction:ltr;}
+            .features-grid-3,.integration-cats{grid-template-columns:1fr;}
+            .security-grid{grid-template-columns:1fr;}
+            .cta-box{padding:48px 24px;}
+            .footer-top{grid-template-columns:1fr 1fr;gap:40px;}
+        }
+    </style>
+</head>
+<body>
+
+<nav>
+    <a href="index.html" class="logo">Ascent</a>
+    <ul class="nav-links">
+        <li><a href="features.html" class="active">Features</a></li>
+        <li><a href="pricing.html">Pricing</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="blog.html">Blog</a></li>
+        <li><a href="contact.html">Contact</a></li>
+    </ul>
+    <div class="nav-cta">
+        <a href="#" class="nav-btn">Log In</a>
+        <a href="contact.html" class="nav-btn primary">Start Free Trial</a>
+    </div>
+</nav>
+
+<!-- PAGE HERO -->
+<section class="page-hero">
+    <div class="section-label">The Ascent Platform</div>
+    <h1>Every feature your data team<br><span style="background:linear-gradient(135deg,#4F7CFF,#00E5A0);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">actually needs</span></h1>
+    <p class="section-desc">Ascent is built from the ground up for growth and data teams at mid-market companies. Not watered-down enterprise software. Not basic startup tooling. Exactly right.</p>
+    <div style="display:flex;gap:16px;justify-content:center;flex-wrap:wrap;">
+        <a href="contact.html" class="btn btn-primary">Start Free Trial →</a>
+        <a href="pricing.html" class="btn btn-secondary">See Pricing</a>
+    </div>
+</section>
+
+<!-- FEATURE 1: IDENTITY RESOLUTION -->
+<section class="feature-section">
+    <div class="feature-layout">
+        <div class="feature-content">
+            <span class="section-label">Identity Resolution</span>
+            <h2>One customer.<br>One truth.</h2>
+            <p>Most companies have the same customer in 6 different systems under 4 different IDs. Ascent's identity graph stitches it all together — deterministically and probabilistically — into a single golden record.</p>
+            <ul class="feature-list">
+                <li>Deterministic matching via email, phone, and device ID</li>
+                <li>Probabilistic matching with configurable confidence thresholds</li>
+                <li>Cross-device journey stitching across web, mobile, and offline</li>
+                <li>Anonymous-to-known resolution at the moment of identification</li>
+                <li>Persistent identity graph with full merge/unmerge audit trail</li>
+            </ul>
+            <a href="contact.html" class="btn btn-primary">See It Live →</a>
+        </div>
+        <div class="feature-visual">
+            <div class="vis-row">
+                <div class="vis-icon blue">🔗</div>
+                <div class="vis-text"><div class="vis-title">Identity Graph: Sarah Mathis</div><div class="vis-sub">5 touch IDs resolved → 1 golden profile</div></div>
+                <div class="vis-val green">98.6%</div>
+            </div>
+            <div class="progress-row">
+                <div class="progress-item">
+                    <span class="progress-label">Email match</span>
+                    <div class="progress-bar"><div class="progress-fill teal" style="width:99%;"></div></div>
+                    <span class="progress-pct">99%</span>
+                </div>
+                <div class="progress-item">
+                    <span class="progress-label">Device match</span>
+                    <div class="progress-bar"><div class="progress-fill blue" style="width:94%;"></div></div>
+                    <span class="progress-pct">94%</span>
+                </div>
+                <div class="progress-item">
+                    <span class="progress-label">Behavioral</span>
+                    <div class="progress-bar"><div class="progress-fill teal" style="width:87%;"></div></div>
+                    <span class="progress-pct">87%</span>
+                </div>
+                <div class="progress-item">
+                    <span class="progress-label">Cross-device</span>
+                    <div class="progress-bar"><div class="progress-fill blue" style="width:91%;"></div></div>
+                    <span class="progress-pct">91%</span>
+                </div>
+            </div>
+            <div class="vis-row">
+                <div class="vis-icon teal">✓</div>
+                <div class="vis-text"><div class="vis-title">Merge complete</div><div class="vis-sub">Salesforce · HubSpot · Intercom · Segment · iOS App</div></div>
+                <div class="vis-val blue">5 sources</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- FEATURE 2: REAL-TIME STREAMING -->
+<section class="feature-section">
+    <div class="feature-layout reverse">
+        <div class="feature-content">
+            <span class="section-label">Real-Time Streaming</span>
+            <h2>Data that moves<br>as fast as you do.</h2>
+            <p>Customer behavior doesn't wait for your nightly batch job. Ascent's event streaming infrastructure processes billions of events per month with sub-100ms latency — so your triggers, segments, and destinations are always current.</p>
+            <ul class="feature-list">
+                <li>Sub-100ms event processing latency at any scale</li>
+                <li>18B+ events processed monthly across all customers</li>
+                <li>Guaranteed delivery with persistent event queue</li>
+                <li>Schema validation and auto-type inference</li>
+                <li>Replay historical events to backfill new destinations</li>
+            </ul>
+            <a href="contact.html" class="btn btn-primary">Start Streaming →</a>
+        </div>
+        <div class="feature-visual">
+            <div class="vis-row">
+                <div class="vis-icon teal">⚡</div>
+                <div class="vis-text"><div class="vis-title">Live Event Feed</div><div class="vis-sub">Last 60 seconds</div></div>
+                <div class="vis-val green">● 14,382/s</div>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:8px;">
+                <div class="vis-row" style="padding:10px 14px;">
+                    <div class="vis-text"><div class="vis-title" style="font-family:'JetBrains Mono',monospace;font-size:11px;">page_view · sarah@foundry.io · /pricing</div><div class="vis-sub">2ms ago</div></div>
+                </div>
+                <div class="vis-row" style="padding:10px 14px;">
+                    <div class="vis-text"><div class="vis-title" style="font-family:'JetBrains Mono',monospace;font-size:11px;">button_click · anon_7f3a · "Start Free Trial"</div><div class="vis-sub">8ms ago</div></div>
+                </div>
+                <div class="vis-row" style="padding:10px 14px;">
+                    <div class="vis-text"><div class="vis-title" style="font-family:'JetBrains Mono',monospace;font-size:11px;">identify · james@patchwork.com · {plan: "growth"}</div><div class="vis-sub">14ms ago</div></div>
+                </div>
+                <div class="vis-row" style="padding:10px 14px;">
+                    <div class="vis-text"><div class="vis-title" style="font-family:'JetBrains Mono',monospace;font-size:11px;">purchase · user_1042 · $1,200.00 · ARR</div><div class="vis-sub">31ms ago</div></div>
+                </div>
+            </div>
+            <div class="vis-row">
+                <div class="vis-icon blue">📡</div>
+                <div class="vis-text"><div class="vis-title">Propagated to 7 destinations</div><div class="vis-sub">HubSpot · Klaviyo · Snowflake · BigQuery + 3 more</div></div>
+                <div class="vis-val blue">&lt;100ms</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- FEATURE 3: PREDICTIVE AI -->
+<section class="feature-section">
+    <div class="feature-layout">
+        <div class="feature-content">
+            <span class="section-label">Predictive Intelligence</span>
+            <h2>AI that tells you<br>what happens next.</h2>
+            <p>Stop reacting to churn after it happens. Ascent's ML models continuously score every profile across four dimensions — and automatically surface the accounts your team should act on today.</p>
+            <ul class="feature-list">
+                <li>Purchase likelihood score (0–100) updated in real time</li>
+                <li>Churn risk model with configurable alert thresholds</li>
+                <li>LTV prediction with cohort-level confidence intervals</li>
+                <li>Upsell/cross-sell readiness scoring</li>
+                <li>No model training required — works from day one</li>
+            </ul>
+            <a href="contact.html" class="btn btn-primary">See Predictions →</a>
+        </div>
+        <div class="feature-visual">
+            <div class="vis-row">
+                <div class="vis-icon blue">🤖</div>
+                <div class="vis-text"><div class="vis-title">AI Score Dashboard</div><div class="vis-sub">Updated 4 seconds ago</div></div>
+            </div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+                <div style="background:rgba(79,124,255,0.08);border:1px solid var(--border);border-radius:var(--radius-sm);padding:16px;text-align:center;">
+                    <div style="font-size:28px;font-weight:700;color:var(--accent-secondary);">94</div>
+                    <div style="font-size:11px;color:var(--text-muted);">Purchase Likelihood</div>
+                </div>
+                <div style="background:rgba(79,124,255,0.08);border:1px solid var(--border);border-radius:var(--radius-sm);padding:16px;text-align:center;">
+                    <div style="font-size:28px;font-weight:700;color:var(--accent-primary);">$18.4K</div>
+                    <div style="font-size:11px;color:var(--text-muted);">Predicted LTV</div>
+                </div>
+                <div style="background:rgba(79,124,255,0.08);border:1px solid var(--border);border-radius:var(--radius-sm);padding:16px;text-align:center;">
+                    <div style="font-size:28px;font-weight:700;color:#FF6B6B;">12</div>
+                    <div style="font-size:11px;color:var(--text-muted);">Churn Risk Score</div>
+                </div>
+                <div style="background:rgba(79,124,255,0.08);border:1px solid var(--border);border-radius:var(--radius-sm);padding:16px;text-align:center;">
+                    <div style="font-size:28px;font-weight:700;color:var(--accent-secondary);">81</div>
+                    <div style="font-size:11px;color:var(--text-muted);">Upsell Readiness</div>
+                </div>
+            </div>
+            <div class="vis-row">
+                <div class="vis-icon teal">💡</div>
+                <div class="vis-text"><div class="vis-title">Recommended action</div><div class="vis-sub">Trigger "Growth Plan Upgrade" email flow → high conversion probability</div></div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ALL FEATURES GRID -->
+<section class="all-features" id="integrations">
+    <div class="all-features-inner">
+        <div class="section-label">Everything Included</div>
+        <h2 class="section-title">The complete feature set</h2>
+        <p class="section-desc" style="margin:0 auto 0;">Not a checklist of promises. Every feature below ships on all plans — with usage limits that scale with your tier.</p>
+        <div class="features-grid-3">
+            <div class="feat-card">
+                <div class="feat-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#4F7CFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg></div>
+                <h4>Behavioral Cohorts</h4>
+                <p>Build dynamic segments based on any combination of events, properties, and AI scores. Update in real time or on a schedule.</p>
+            </div>
+            <div class="feat-card">
+                <div class="feat-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#4F7CFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg></div>
+                <h4>Visual Profile Explorer</h4>
+                <p>See every touchpoint, event, and attribute for any customer in a single timeline view — across all your connected sources.</p>
+            </div>
+            <div class="feat-card">
+                <div class="feat-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#4F7CFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div>
+                <h4>Journey Analytics</h4>
+                <p>Visualize and analyze every conversion path — from first touch to closed deal — with funnel analysis and path exploration.</p>
+            </div>
+            <div class="feat-card">
+                <div class="feat-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#4F7CFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 20V10"/><path d="M12 20V4"/><path d="M6 20v-6"/></svg></div>
+                <h4>Multi-Touch Attribution</h4>
+                <p>Understand which campaigns, channels, and content actually drive revenue. First-touch, last-touch, linear, and data-driven models.</p>
+            </div>
+            <div class="feat-card">
+                <div class="feat-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#4F7CFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+                <h4>Consent Management</h4>
+                <p>Built-in GDPR and CCPA consent tracking. Honor opt-outs automatically across all destinations — no custom engineering needed.</p>
+            </div>
+            <div class="feat-card">
+                <div class="feat-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#4F7CFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14M4.93 4.93a10 10 0 0 0 0 14.14"/></svg></div>
+                <h4>Webhook & API</h4>
+                <p>Full REST API with SDKs for JavaScript, Python, Go, and Ruby. Send data anywhere with configurable webhooks and custom transformations.</p>
+            </div>
+            <div class="feat-card">
+                <div class="feat-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#4F7CFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg></div>
+                <h4>Team Collaboration</h4>
+                <p>Role-based access controls, shared segment libraries, annotation layers on dashboards, and a full audit log for every action.</p>
+            </div>
+            <div class="feat-card">
+                <div class="feat-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#4F7CFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></div>
+                <h4>Data Transformations</h4>
+                <p>Write lightweight JavaScript transformations directly in the Ascent UI to clean, reshape, or enrich events before they hit your destinations.</p>
+            </div>
+            <div class="feat-card">
+                <div class="feat-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#4F7CFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="8" rx="2" ry="2"/><rect x="2" y="14" width="20" height="8" rx="2" ry="2"/><line x1="6" y1="6" x2="6.01" y2="6"/><line x1="6" y1="18" x2="6.01" y2="18"/></svg></div>
+                <h4>Warehouse Sync</h4>
+                <p>Sync unified profiles and event streams directly to Snowflake, BigQuery, Redshift, or Databricks — with configurable schemas and incremental loads.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- INTEGRATIONS -->
+<section class="integrations">
+    <div class="integrations-header">
+        <div class="section-label">Integrations</div>
+        <h2 class="section-title">150+ integrations, out of the box</h2>
+        <p class="section-desc" style="margin:0 auto;">Your stack is already connected. We built native integrations for the tools growth and data teams actually use.</p>
+    </div>
+    <div class="integration-cats">
+        <div class="int-cat">
+            <h4>CRM & Sales</h4>
+            <div class="int-list">
+                <span class="int-tag">Salesforce</span>
+                <span class="int-tag">HubSpot</span>
+                <span class="int-tag">Pipedrive</span>
+                <span class="int-tag">Close CRM</span>
+                <span class="int-tag">Copper</span>
+                <span class="int-tag">Zoho CRM</span>
+            </div>
+        </div>
+        <div class="int-cat">
+            <h4>Marketing</h4>
+            <div class="int-list">
+                <span class="int-tag">Klaviyo</span>
+                <span class="int-tag">Braze</span>
+                <span class="int-tag">Iterable</span>
+                <span class="int-tag">Customer.io</span>
+                <span class="int-tag">Mailchimp</span>
+                <span class="int-tag">ActiveCampaign</span>
+            </div>
+        </div>
+        <div class="int-cat">
+            <h4>Data Warehouse</h4>
+            <div class="int-list">
+                <span class="int-tag">Snowflake</span>
+                <span class="int-tag">BigQuery</span>
+                <span class="int-tag">Redshift</span>
+                <span class="int-tag">Databricks</span>
+                <span class="int-tag">dbt</span>
+                <span class="int-tag">Fivetran</span>
+            </div>
+        </div>
+        <div class="int-cat">
+            <h4>Analytics & Support</h4>
+            <div class="int-list">
+                <span class="int-tag">Amplitude</span>
+                <span class="int-tag">Mixpanel</span>
+                <span class="int-tag">Intercom</span>
+                <span class="int-tag">Zendesk</span>
+                <span class="int-tag">Heap</span>
+                <span class="int-tag">FullStory</span>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- SECURITY -->
+<section class="security-section" id="security">
+    <div class="security-inner">
+        <div class="security-grid">
+            <div>
+                <div class="section-label">Security & Compliance</div>
+                <h2 class="section-title" style="font-size:40px;">Enterprise security,<br>without the enterprise overhead.</h2>
+                <p style="font-size:16px;color:var(--text-muted);line-height:1.8;margin-bottom:24px;">Ascent is built for companies that handle sensitive customer data. We invest heavily in security so your security team doesn't have to build a custom questionnaire for us.</p>
+                <ul style="list-style:none;">
+                    <li style="padding:10px 0;font-size:15px;color:var(--text-muted);border-bottom:1px solid var(--border);display:flex;gap:12px;align-items:flex-start;"><span style="color:var(--accent-secondary);font-weight:700;">✓</span> AES-256 encryption at rest, TLS 1.3 in transit</li>
+                    <li style="padding:10px 0;font-size:15px;color:var(--text-muted);border-bottom:1px solid var(--border);display:flex;gap:12px;align-items:flex-start;"><span style="color:var(--accent-secondary);font-weight:700;">✓</span> Annual penetration testing by independent firm</li>
+                    <li style="padding:10px 0;font-size:15px;color:var(--text-muted);border-bottom:1px solid var(--border);display:flex;gap:12px;align-items:flex-start;"><span style="color:var(--accent-secondary);font-weight:700;">✓</span> Data residency options (US, EU, APAC)</li>
+                    <li style="padding:10px 0;font-size:15px;color:var(--text-muted);display:flex;gap:12px;align-items:flex-start;"><span style="color:var(--accent-secondary);font-weight:700;">✓</span> Role-based access with SSO (SAML 2.0 / OIDC)</li>
+                </ul>
+            </div>
+            <div>
+                <div class="compliance-badges">
+                    <div class="badge-card"><div class="badge-title">SOC 2 Type II</div><div class="badge-sub">Annual audit · All trust principles</div></div>
+                    <div class="badge-card"><div class="badge-title">GDPR</div><div class="badge-sub">Full compliance · DPA available</div></div>
+                    <div class="badge-card"><div class="badge-title">CCPA</div><div class="badge-sub">Consumer rights automation</div></div>
+                    <div class="badge-card"><div class="badge-title">HIPAA</div><div class="badge-sub">BAA available · Enterprise tier</div></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-strip">
+    <div class="cta-box">
+        <h2>See every feature in action.</h2>
+        <p>Start a free 14-day trial or book a personalized demo with our team.</p>
+        <div style="display:flex;gap:16px;justify-content:center;flex-wrap:wrap;">
+            <a href="contact.html" class="btn btn-primary">Start Free Trial →</a>
+            <a href="contact.html" class="btn btn-secondary">Book a Demo</a>
+        </div>
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+    <div class="footer-inner">
+        <div class="footer-top">
+            <div class="footer-brand">
+                <a href="index.html" class="logo" style="font-size:20px;">Ascent</a>
+                <p>The customer data platform built for growth teams at mid-market companies.</p>
+            </div>
+            <div class="footer-col"><h4>Product</h4><ul><li><a href="features.html">Features</a></li><li><a href="pricing.html">Pricing</a></li><li><a href="features.html#integrations">Integrations</a></li><li><a href="features.html#security">Security</a></li></ul></div>
+            <div class="footer-col"><h4>Company</h4><ul><li><a href="about.html">About</a></li><li><a href="blog.html">Blog</a></li><li><a href="about.html#careers">Careers</a></li><li><a href="contact.html">Contact</a></li></ul></div>
+            <div class="footer-col"><h4>Resources</h4><ul><li><a href="#">Documentation</a></li><li><a href="#">API Reference</a></li><li><a href="#">Status Page</a></li><li><a href="#">Changelog</a></li></ul></div>
+            <div class="footer-col"><h4>Legal</h4><ul><li><a href="#">Privacy Policy</a></li><li><a href="#">Terms of Service</a></li><li><a href="#">DPA</a></li><li><a href="#">Security</a></li></ul></div>
+        </div>
+        <div class="footer-bottom">
+            <p class="footer-copyright">&copy; 2026 Ascent, Inc. All rights reserved.</p>
+            <div class="footer-socials">
+                <a href="#" class="social-link">𝕏</a>
+                <a href="#" class="social-link">in</a>
+                <a href="#" class="social-link">gh</a>
+            </div>
+        </div>
+    </div>
+</footer>
+</body>
+</html>
